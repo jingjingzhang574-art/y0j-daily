@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YYJ — Memory Archive</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #171717;
+  --paper: #f1f1ef;
+  --paper-dark: #e7e7e4;
+  --ink: #222222;
+  --gray: #888888;
+  --line: #d3d3d0;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 40px;
+  background: var(--background);
+  color: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "SF Pro Display", "SF Pro Text",
+    "PingFang SC", "Helvetica Neue",
+    Arial, sans-serif;
+}
+
+/* 顶部 */
+.site-header {
+  max-width: 900px;
+  margin: 10px auto 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-name {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #d8d8d8;
+}
+
+.site-info {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #777777;
+}
+
+/* 书本 */
+.book {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+  transition: opacity 0.25s ease;
+}
+
+.page {
+  width: 50%;
+  min-height: 590px;
+  padding: 36px 30px;
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.page-left {
+  border-right: 1px solid var(--line);
+}
+
+.page-right {
+  background: var(--paper-dark);
+}
+
+.page-label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: var(--gray);
+}
+
+.page-title {
+  font-size: clamp(36px, 6vw, 68px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-top: 100px;
+}
+
+.page-subtitle {
+  font-size: 12px;
+  line-height: 2;
+  color: #777777;
+  margin-top: 24px;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 26px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #999999;
+}
+
+.rule {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+  margin: 24px 0;
+}
+
+.chapter-number {
+  font-size: 90px;
+  font-weight: 300;
+  letter-spacing: -5px;
+  color: #d0d0cd;
+  margin: 35px 0;
+}
+
+.page-heading {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+
+.page-text {
+  font-size: 13px;
+  line-height: 2.1;
+  color: #666666;
+}
+
+/* 照片占位 */
+.photo-frame {
+  margin-top: 28px;
+  height: 340px;
+  background: #d7d7d4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #777777;
+}
+
+/* 翻页按钮 */
+.navigation {
+  max-width: 900px;
+  margin: 24px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navigation button {
+  border: 1px solid #555555;
+  border-radius: 2px;
+  padding: 12px 18px;
+  background: transparent;
+  color: #eeeeee;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navigation button:hover {
+  background: #f1f1ef;
+  color: #171717;
+}
+
+.navigation button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.page-indicator {
+  color: #888888;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* 页脚 */
+.site-footer {
+  text-align: center;
+  color: #666666;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 45px;
+}
+
+/* 手机适配 */
+@media (max-width: 600px) {
+  body {
+    padding: 18px 12px 35px;
+  }
+
+  .site-header {
+    margin: 8px 2px 20px;
+  }
+
+  .site-name {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .site-info {
+    font-size: 9px;
+  }
+
+  .page {
+    min-height: 490px;
+    padding: 25px 17px;
+  }
+
+  .page-title {
+    font-size: 43px;
+    letter-spacing: -1.5px;
+    margin-top: 82px;
+  }
+
+  .page-subtitle {
+    font-size: 11px;
+  }
+
+  .chapter-number {
+    font-size: 62px;
+    margin: 30px 0;
+  }
+
+  .page-heading {
+    font-size: 20px;
+  }
+
+  .page-text {
+    font-size: 12px;
+  }
+
+  .photo-frame {
+    height: 235px;
+  }
+
+  .page-number {
+    left: 17px;
+    right: 17px;
+    bottom: 20px;
+  }
+
+  .navigation button {
+    padding: 11px 13px;
+    font-size: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="site-name">YOUNGJUN ARCHIVE</div>
+  <div class="site-info">VOL. 01 — 2026</div>
+</header>
+
+<div class="book" id="book">
+  <div class="page page-left" id="left-page"></div>
+  <div class="page page-right" id="right-page"></div>
+</div>
+
+<div class="navigation">
+  <button id="prev" onclick="prevPage()">← PREV</button>
+  <div class="page-indicator" id="indicator">01 — 03</div>
+  <button id="next" onclick="nextPage()">NEXT →</button>
+</div>
+
+<footer class="site-footer">
+  A PLACE FOR LITTLE MEMORIES
+</footer>
+
+<script>
+const spreads = [
+  {
+    left: `
+      <div class="page-label">PERSONAL COLLECTION</div>
+      <h1 class="page-title">Youngjun<br>Archive.</h1>
+      <p class="page-subtitle">
+        A collection of moments.<br>
+        2026 — and beyond.
+      </p>
+      <div class="page-number">
+        <span>YJ ARCHIVE</span>
+        <span>01</span>
+      </div>
+    `,
+    right: `
+      <div class="page-label">WELCOME</div>
+      <div class="chapter-number">01</div>
+      <div class="rule"></div>
+      <h2 class="page-heading">Dear, Youngjun.</h2>
+      <p class="page-text">
+        Some moments pass quietly.<br>
+        Some moments stay with us.<br><br>
+        This is a little place<br>
+        to keep them.
+      </p>
+      <div class="page-number">
+        <span>INTRODUCTION</span>
+        <span>02</span>
+      </div>
+    `
+  },
+
+  {
+    left: `
+      <div class="page-label">CHAPTER 01 / PHOTOGRAPHS</div>
+      <div class="photo-frame">
+        <div class="photo-placeholder">PHOTO 01</div>
+      </div>
+      <div class="page-number">
+        <span>PHOTO ARCHIVE</span>
+        <span>03</span>
+      </div>
+    `,
+    right: `
+      <div class="page-label">A MOMENT TO KEEP</div>
+      <div class="chapter-number">02</div>
+      <h2 class="page-heading">Little things.</h2>
+      <p class="page-text">
+        Photographs, small details,<br>
+        and moments worth returning to.<br><br>
+        Collected here,<br>
+        one by one.
+      </p>
+      <div class="rule"></div>
+      <p class="page-subtitle">PHOTO / DAILY / MEMORY</p>
+      <div class="page-number">
+        <span>COLLECTED MOMENTS</span>
+        <span>04</span>
+      </div>
+    `
+  },
+
+  {
+    left: `
+      <div class="page-label">CHAPTER 02 / NOTES</div>
+      <div class="chapter-number">03</div>
+      <h2 class="page-heading">To remember.</h2>
+      <p class="page-text">
+        A date, a song,<br>
+        a sentence, a feeling.<br><br>
+        Ordinary things,<br>
+        kept for another day.
+      </p>
+      <div class="page-number">
+        <span>NOTES & RECORDS</span>
+        <span>05</span>
+      </div>
+    `,
+    right: `
+      <div class="page-label">END OF THIS VOLUME</div>
+      <h1 class="page-title" style="font-size:46px;">Until<br>next time.</h1>
+      <p class="page-subtitle">
+        There are still many<br>
+        moments to come.
+      </p>
+      <div class="page-number">
+        <span>YOUNGJUN ARCHIVE</span>
+        <span>06</span>
+      </div>
+    `
+  }
+];
+
+let current = 0;
+
+function renderSpread() {
+  const book = document.getElementById("book");
+  book.style.opacity = "0";
+
+  setTimeout(() => {
+    document.getElementById("left-page").innerHTML = spreads[current].left;
+    document.getElementById("right-page").innerHTML = spreads[current].right;
+
+    document.getElementById("indicator").textContent =
+      String(current + 1).padStart(2, "0") + " — " +
+      String(spreads.length).padStart(2, "0");
+
+    document.getElementById("prev").disabled = current === 0;
+    document.getElementById("next").disabled = current === spreads.length - 1;
+
+    book.style.opacity = "1";
+  }, 150);
+}
+
+function nextPage() {
+  if (current < spreads.length - 1) {
+    current++;
+    renderSpread();
+  }
+}
+
+function prevPage() {
+  if (current > 0) {
+    current--;
+    renderSpread();
+  }
+}
+
+renderSpread();
+</script>
+
+</body>
+</html>
