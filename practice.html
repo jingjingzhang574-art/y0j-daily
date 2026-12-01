@@ -4,202 +4,273 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YYJ Memory Archive</title>
+<title>YYJ — Memory Archive</title>
 
 <style>
-/* ① 整个网页的基础样式 */
 * {
   box-sizing: border-box;
 }
 
+:root {
+  --background: #171717;
+  --paper: #f1f1ef;
+  --paper-dark: #e7e7e4;
+  --ink: #222222;
+  --gray: #888888;
+  --line: #d3d3d0;
+}
+
 body {
   margin: 0;
-  background: #f7f9fc;
-  color: #405a72;
-  font-family: Arial, sans-serif;
+  padding: 24px 16px 40px;
+  background: var(--background);
+  color: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "SF Pro Display", "SF Pro Text",
+    "PingFang SC", "Helvetica Neue",
+    Arial, sans-serif;
 }
 
-/* ② 顶部标题 */
-header {
-  padding: 25px 22px;
-  background: #edf3fa;
+/* 顶部 */
+.site-header {
+  max-width: 900px;
+  margin: 10px auto 26px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.logo {
-  font-size: 13px;
-  letter-spacing: 2px;
-  font-weight: bold;
-}
-
-.top-note {
-  font-size: 10px;
-  color: #91a4b9;
-  letter-spacing: 1px;
-}
-
-/* ③ 导航栏 */
-nav {
-  padding: 15px 22px;
-  display: flex;
-  gap: 22px;
-  background: #fff;
-  border-bottom: 1px solid #e8edf4;
-}
-
-nav a {
-  color: #8da0b4;
+.site-name {
   font-size: 11px;
-  text-decoration: none;
-  letter-spacing: 1px;
-}
-
-/* ④ 页面主体 */
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 35px 20px;
-}
-
-.eyebrow {
-  color: #9eafc1;
-  font-size: 10px;
   letter-spacing: 3px;
+  color: #d8d8d8;
 }
 
-h1 {
-  font-size: 35px;
-  font-weight: normal;
-  margin: 14px 0;
-  color: #405a72;
+.site-info {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #777777;
 }
 
-h1 span {
-  color: #d797b0;
-  font-style: italic;
+/* 书本 */
+.book {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+  transition: opacity 0.25s ease;
 }
 
-.description {
-  font-size: 13px;
-  line-height: 1.9;
-  color: #91a3b7;
+.page {
+  width: 50%;
+  min-height: 590px;
+  padding: 36px 30px;
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
 }
 
-/* ⑤ 日历卡片 */
-.calendar {
-  background: #fff;
-  padding: 22px 16px;
-  margin-top: 28px;
-  border-radius: 25px;
-  box-shadow: 0 8px 30px rgba(133, 157, 185, 0.08);
-  border: 1px solid #edf1f7;
+.page-left {
+  border-right: 1px solid var(--line);
 }
 
-.calendar-heading {
+.page-right {
+  background: var(--paper-dark);
+}
+
+.page-label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: var(--gray);
+}
+
+.page-title {
+  font-size: clamp(36px, 6vw, 68px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-top: 100px;
+}
+
+.page-subtitle {
+  font-size: 12px;
+  line-height: 2;
+  color: #777777;
+  margin-top: 24px;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 26px;
+  left: 30px;
+  right: 30px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 22px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #999999;
 }
 
-.calendar-heading h2 {
-  font-size: 17px;
-  margin: 0;
+.rule {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+  margin: 24px 0;
 }
 
-.month {
+.chapter-number {
+  font-size: 90px;
+  font-weight: 300;
+  letter-spacing: -5px;
+  color: #d0d0cd;
+  margin: 35px 0;
+}
+
+.page-heading {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+
+.page-text {
   font-size: 13px;
-  color: #7892ad;
+  line-height: 2.1;
+  color: #666666;
 }
 
-.week, .days {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  text-align: center;
-  gap: 7px;
-}
-
-.week div {
-  font-size: 11px;
-  color: #9bacc0;
-  padding: 8px 0;
-}
-
-.days div {
-  aspect-ratio: 1 / 1;
+/* 照片占位 */
+.photo-frame {
+  margin-top: 28px;
+  height: 340px;
+  background: #d7d7d4;
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 50%;
-  font-size: 13px;
-  background: #f0f5fa;
-  margin: 2px 0;
+  overflow: hidden;
 }
 
-.days .empty {
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #777777;
+}
+
+/* 翻页按钮 */
+.navigation {
+  max-width: 900px;
+  margin: 24px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navigation button {
+  border: 1px solid #555555;
+  border-radius: 2px;
+  padding: 12px 18px;
   background: transparent;
+  color: #eeeeee;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.days .selected {
-  background: #fff;
-  border: 2px solid #8bb8d2;
-  color: #477d9e;
+.navigation button:hover {
+  background: #f1f1ef;
+  color: #171717;
 }
 
-.days .special {
-  background: #f9e9f0;
-  color: #c17e9b;
+.navigation button:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 
-/* ⑥ 记录卡片 */
-.memory {
-  margin-top: 25px;
-  padding: 22px;
-  border-radius: 22px;
-  background: linear-gradient(135deg, #edf4fb, #fdf1f6);
-}
-
-.memory-label {
+.page-indicator {
+  color: #888888;
   font-size: 10px;
   letter-spacing: 2px;
-  color: #9aadc1;
 }
 
-.memory h3 {
-  font-size: 18px;
-  font-weight: normal;
-  margin: 14px 0;
-}
-
-.memory p {
-  font-size: 13px;
-  line-height: 1.9;
-  color: #8297ad;
-}
-
-/* ⑦ 底部 */
-footer {
+/* 页脚 */
+.site-footer {
   text-align: center;
-  padding: 30px 20px;
+  color: #666666;
   font-size: 10px;
-  letter-spacing: 2px;
-  color: #a8b6c7;
+  letter-spacing: 3px;
+  margin-top: 45px;
 }
 
-/* 手机屏幕适配 */
-@media (max-width: 380px) {
-  h1 {
-    font-size: 29px;
+/* 手机适配 */
+@media (max-width: 600px) {
+  body {
+    padding: 18px 12px 35px;
   }
 
-  .calendar {
-    padding: 18px 12px;
+  .site-header {
+    margin: 8px 2px 20px;
   }
 
-  .week, .days {
-    gap: 4px;
+  .site-name {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .site-info {
+    font-size: 9px;
+  }
+
+  .page {
+    min-height: 490px;
+    padding: 25px 17px;
+  }
+
+  .page-title {
+    font-size: 43px;
+    letter-spacing: -1.5px;
+    margin-top: 82px;
+  }
+
+  .page-subtitle {
+    font-size: 11px;
+  }
+
+  .chapter-number {
+    font-size: 62px;
+    margin: 30px 0;
+  }
+
+  .page-heading {
+    font-size: 20px;
+  }
+
+  .page-text {
+    font-size: 12px;
+  }
+
+  .photo-frame {
+    height: 235px;
+  }
+
+  .page-number {
+    left: 17px;
+    right: 17px;
+    bottom: 20px;
+  }
+
+  .navigation button {
+    padding: 11px 13px;
+    font-size: 10px;
   }
 }
 </style>
@@ -207,69 +278,157 @@ footer {
 
 <body>
 
-<header id="home">
-  <div class="logo">YYJ ARCHIVE</div>
-  <div class="top-note">EST. 2026 ♡</div>
+<header class="site-header">
+  <div class="site-name">YOUNGJUN ARCHIVE</div>
+  <div class="site-info">VOL. 01 — 2026</div>
 </header>
 
-<nav>
-  <a href="#home">HOME</a>
-  <a href="#calendar">CALENDAR</a>
-  <a href="#memory">MEMORY</a>
-</nav>
+<div class="book" id="book">
+  <div class="page page-left" id="left-page"></div>
+  <div class="page page-right" id="right-page"></div>
+</div>
 
-<main>
+<div class="navigation">
+  <button id="prev" onclick="prevPage()">← PREV</button>
+  <div class="page-indicator" id="indicator">01 — 03</div>
+  <button id="next" onclick="nextPage()">NEXT →</button>
+</div>
 
-  <div class="eyebrow">THE MEMORY BOX</div>
-
-  <h1>daily <span>Calendar</span></h1>
-
-  <p class="description">
-    点亮日期，收藏那些值得记住的小瞬间。
-  </p>
-
-
-<section class="calendar" id="calendar">
-  <div class="calendar-heading">
-    <h2>我的月日历</h2>
-
-    <div class="month-controls">
-      <button id="prev-month">‹</button>
-      <div class="month" id="month-label"></div>
-      <button id="next-month">›</button>
-    </div>
-  </div>
-
-  <div class="week">
-    <div>日</div>
-    <div>一</div>
-    <div>二</div>
-    <div>三</div>
-    <div>四</div>
-    <div>五</div>
-    <div>六</div>
-  </div>
-
-  <div class="days" id="calendar-days"></div>
-</section>
-
-
-  <section class="memory" id="memory">
-    <div class="memory-label">YOUR SELECTED MEMORY ♡</div>
-
-    <h3>2026年12月1日 · Tuesday</h3>
-
-    <p>
-      A little space for today's memories.<br>
-      Some moments are small, but worth keeping.
-    </p>
-  </section>
-
-</main>
-
-<footer>
-  MADE WITH LOVE · YYJ ARCHIVE
+<footer class="site-footer">
+  A PLACE FOR LITTLE MEMORIES
 </footer>
+
+<script>
+const spreads = [
+  {
+    left: `
+      <div class="page-label">PERSONAL COLLECTION</div>
+      <h1 class="page-title">Youngjun<br>Archive.</h1>
+      <p class="page-subtitle">
+        A collection of moments.<br>
+        2026 — and beyond.
+      </p>
+      <div class="page-number">
+        <span>YJ ARCHIVE</span>
+        <span>01</span>
+      </div>
+    `,
+    right: `
+      <div class="page-label">WELCOME</div>
+      <div class="chapter-number">01</div>
+      <div class="rule"></div>
+      <h2 class="page-heading">Dear, Youngjun.</h2>
+      <p class="page-text">
+        Some moments pass quietly.<br>
+        Some moments stay with us.<br><br>
+        This is a little place<br>
+        to keep them.
+      </p>
+      <div class="page-number">
+        <span>INTRODUCTION</span>
+        <span>02</span>
+      </div>
+    `
+  },
+
+  {
+    left: `
+      <div class="page-label">CHAPTER 01 / PHOTOGRAPHS</div>
+      <div class="photo-frame">
+        <div class="photo-placeholder">PHOTO 01</div>
+      </div>
+      <div class="page-number">
+        <span>PHOTO ARCHIVE</span>
+        <span>03</span>
+      </div>
+    `,
+    right: `
+      <div class="page-label">A MOMENT TO KEEP</div>
+      <div class="chapter-number">02</div>
+      <h2 class="page-heading">Little things.</h2>
+      <p class="page-text">
+        Photographs, small details,<br>
+        and moments worth returning to.<br><br>
+        Collected here,<br>
+        one by one.
+      </p>
+      <div class="rule"></div>
+      <p class="page-subtitle">PHOTO / DAILY / MEMORY</p>
+      <div class="page-number">
+        <span>COLLECTED MOMENTS</span>
+        <span>04</span>
+      </div>
+    `
+  },
+
+  {
+    left: `
+      <div class="page-label">CHAPTER 02 / NOTES</div>
+      <div class="chapter-number">03</div>
+      <h2 class="page-heading">To remember.</h2>
+      <p class="page-text">
+        A date, a song,<br>
+        a sentence, a feeling.<br><br>
+        Ordinary things,<br>
+        kept for another day.
+      </p>
+      <div class="page-number">
+        <span>NOTES & RECORDS</span>
+        <span>05</span>
+      </div>
+    `,
+    right: `
+      <div class="page-label">END OF THIS VOLUME</div>
+      <h1 class="page-title" style="font-size:46px;">Until<br>next time.</h1>
+      <p class="page-subtitle">
+        There are still many<br>
+        moments to come.
+      </p>
+      <div class="page-number">
+        <span>YOUNGJUN ARCHIVE</span>
+        <span>06</span>
+      </div>
+    `
+  }
+];
+
+let current = 0;
+
+function renderSpread() {
+  const book = document.getElementById("book");
+  book.style.opacity = "0";
+
+  setTimeout(() => {
+    document.getElementById("left-page").innerHTML = spreads[current].left;
+    document.getElementById("right-page").innerHTML = spreads[current].right;
+
+    document.getElementById("indicator").textContent =
+      String(current + 1).padStart(2, "0") + " — " +
+      String(spreads.length).padStart(2, "0");
+
+    document.getElementById("prev").disabled = current === 0;
+    document.getElementById("next").disabled = current === spreads.length - 1;
+
+    book.style.opacity = "1";
+  }, 150);
+}
+
+function nextPage() {
+  if (current < spreads.length - 1) {
+    current++;
+    renderSpread();
+  }
+}
+
+function prevPage() {
+  if (current > 0) {
+    current--;
+    renderSpread();
+  }
+}
+
+renderSpread();
+</script>
 
 </body>
 </html>
