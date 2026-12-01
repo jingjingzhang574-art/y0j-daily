@@ -4,273 +4,277 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YYJ — Memory Archive</title>
+<title>Youngjun Archive</title>
 
 <style>
 * {
   box-sizing: border-box;
 }
 
-:root {
-  --background: #171717;
-  --paper: #f1f1ef;
-  --paper-dark: #e7e7e4;
-  --ink: #222222;
-  --gray: #888888;
-  --line: #d3d3d0;
-}
-
 body {
   margin: 0;
-  padding: 24px 16px 40px;
-  background: var(--background);
-  color: #f5f5f5;
-  font-family: -apple-system, BlinkMacSystemFont,
-    "SF Pro Display", "SF Pro Text",
-    "PingFang SC", "Helvetica Neue",
-    Arial, sans-serif;
+  background: #171717;
+  color: #222;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+               "PingFang SC", Arial, sans-serif;
 }
 
-/* 顶部 */
-.site-header {
-  max-width: 900px;
-  margin: 10px auto 26px;
+.top {
+  color: #f0f0ed;
+  padding: 35px 20px 22px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-
-.site-name {
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: #d8d8d8;
-}
-
-.site-info {
-  font-size: 10px;
   letter-spacing: 2px;
-  color: #777777;
+  font-size: 11px;
 }
 
-/* 书本 */
+.top .name {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.book-wrap {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 0 18px;
+}
+
 .book {
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  display: flex;
-  border-radius: 3px;
-  overflow: hidden;
-  box-shadow: 0 25px 70px rgba(0,0,0,0.35);
-  transition: opacity 0.25s ease;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  box-shadow: 0 22px 65px rgba(0,0,0,.38);
+  background: #e9e8e4;
 }
 
 .page {
-  width: 50%;
-  min-height: 590px;
-  padding: 36px 30px;
+  min-height: 570px;
+  padding: 45px 42px;
+  background: #f1f1ee;
   position: relative;
-  background: var(--paper);
-  color: var(--ink);
+  overflow: hidden;
 }
 
-.page-left {
-  border-right: 1px solid var(--line);
+.left-page {
+  border-right: 1px solid #d2d1cc;
 }
 
-.page-right {
-  background: var(--paper-dark);
-}
-
-.page-label {
-  font-size: 10px;
-  letter-spacing: 2.5px;
-  color: var(--gray);
-}
-
-.page-title {
-  font-size: clamp(36px, 6vw, 68px);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -2px;
-  margin-top: 100px;
-}
-
-.page-subtitle {
-  font-size: 12px;
-  line-height: 2;
-  color: #777777;
-  margin-top: 24px;
+.right-page {
+  background: #e9e9e5;
 }
 
 .page-number {
   position: absolute;
-  bottom: 26px;
-  left: 30px;
-  right: 30px;
-  display: flex;
-  justify-content: space-between;
+  bottom: 20px;
   font-size: 10px;
-  letter-spacing: 1.5px;
-  color: #999999;
+  color: #888;
+  letter-spacing: 1px;
+}
+
+.left-page .page-number {
+  left: 35px;
+}
+
+.right-page .page-number {
+  right: 35px;
+}
+
+.spine {
+  position: absolute;
+  width: 18px;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 9px);
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,.05),
+    rgba(0,0,0,.015),
+    rgba(255,255,255,.22),
+    rgba(0,0,0,.04)
+  );
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #888;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 18px;
+  letter-spacing: -.5px;
+}
+
+p {
+  font-size: 13px;
+  line-height: 2;
+  color: #555;
 }
 
 .rule {
-  width: 100%;
   height: 1px;
-  background: var(--line);
-  margin: 24px 0;
+  background: #d4d3ce;
+  margin: 26px 0;
 }
 
-.chapter-number {
-  font-size: 90px;
-  font-weight: 300;
-  letter-spacing: -5px;
-  color: #d0d0cd;
-  margin: 35px 0;
+.date {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #999;
 }
 
-.page-heading {
-  font-size: 24px;
-  font-weight: 500;
-  letter-spacing: -0.5px;
+.quote {
+  font-size: 17px;
+  line-height: 1.9;
+  color: #333;
+  font-weight: 400;
 }
 
-.page-text {
-  font-size: 13px;
-  line-height: 2.1;
-  color: #666666;
+.small-text {
+  font-size: 11px;
+  color: #888;
+  line-height: 1.9;
 }
 
-/* 照片占位 */
-.photo-frame {
-  margin-top: 28px;
-  height: 340px;
-  background: #d7d7d4;
+.handwriting-box {
+  margin: 30px 0 15px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  overflow: hidden;
+  justify-content: center;
+  min-height: 100px;
 }
 
-.photo-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.handwriting-box img {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .photo-placeholder {
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: #777777;
-}
-
-/* 翻页按钮 */
-.navigation {
-  max-width: 900px;
-  margin: 24px auto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #d9d9d5;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-}
-
-.navigation button {
-  border: 1px solid #555555;
-  border-radius: 2px;
-  padding: 12px 18px;
-  background: transparent;
-  color: #eeeeee;
-  font-family: inherit;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.navigation button:hover {
-  background: #f1f1ef;
-  color: #171717;
-}
-
-.navigation button:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
-.page-indicator {
-  color: #888888;
+  justify-content: center;
+  color: #999;
   font-size: 10px;
   letter-spacing: 2px;
 }
 
-/* 页脚 */
-.site-footer {
-  text-align: center;
-  color: #666666;
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: 45px;
+.controls {
+  color: #eee;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 15px 40px;
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
-/* 手机适配 */
-@media (max-width: 600px) {
-  body {
-    padding: 18px 12px 35px;
-  }
+.controls button {
+  border: 1px solid #555;
+  background: transparent;
+  color: #eee;
+  padding: 12px 20px;
+  font: inherit;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .25s;
+}
 
-  .site-header {
-    margin: 8px 2px 20px;
-  }
+.controls button:hover {
+  background: #eee;
+  color: #171717;
+}
 
-  .site-name {
+#pageIndicator {
+  color: #999;
+  min-width: 48px;
+  text-align: center;
+}
+
+.book {
+  transition: opacity .25s ease;
+}
+
+@media (max-width: 650px) {
+  .top {
+    padding: 25px 18px 15px;
     font-size: 9px;
-    letter-spacing: 2px;
   }
 
-  .site-info {
-    font-size: 9px;
+  .book-wrap {
+    margin: 12px auto;
+    padding: 0 12px;
+  }
+
+  .book {
+    grid-template-columns: 1fr 1fr;
   }
 
   .page {
-    min-height: 490px;
-    padding: 25px 17px;
+    min-height: 470px;
+    padding: 28px 20px;
   }
 
-  .page-title {
-    font-size: 43px;
-    letter-spacing: -1.5px;
-    margin-top: 82px;
+  h1 {
+    font-size: 25px;
   }
 
-  .page-subtitle {
+  h2 {
+    font-size: 17px;
+  }
+
+  p {
     font-size: 11px;
+    line-height: 1.9;
   }
 
-  .chapter-number {
-    font-size: 62px;
-    margin: 30px 0;
+  .quote {
+    font-size: 14px;
   }
 
-  .page-heading {
-    font-size: 20px;
+  .spine {
+    width: 10px;
+    left: calc(50% - 5px);
   }
 
-  .page-text {
-    font-size: 12px;
+  .left-page .page-number {
+    left: 18px;
   }
 
-  .photo-frame {
-    height: 235px;
+  .right-page .page-number {
+    right: 18px;
   }
 
-  .page-number {
-    left: 17px;
-    right: 17px;
-    bottom: 20px;
+  .handwriting-box img {
+    width: 140px;
   }
 
-  .navigation button {
-    padding: 11px 13px;
-    font-size: 10px;
+  .controls {
+    gap: 15px;
+  }
+
+  .controls button {
+    padding: 10px 13px;
   }
 }
 </style>
@@ -278,116 +282,96 @@ body {
 
 <body>
 
-<header class="site-header">
-  <div class="site-name">YOUNGJUN ARCHIVE</div>
-  <div class="site-info">VOL. 01 — 2026</div>
+<header class="top">
+  <div class="name">YOUNGJUN ARCHIVE</div>
+  <div>VOL. 01 — 2026</div>
 </header>
 
-<div class="book" id="book">
-  <div class="page page-left" id="left-page"></div>
-  <div class="page page-right" id="right-page"></div>
+<div class="book-wrap">
+  <div class="book" id="book">
+
+    <section class="page left-page" id="leftPage">
+      <div class="page-number">01</div>
+    </section>
+
+    <section class="page right-page" id="rightPage">
+      <div class="page-number">02</div>
+    </section>
+
+    <div class="spine"></div>
+  </div>
 </div>
 
-<div class="navigation">
-  <button id="prev" onclick="prevPage()">← PREV</button>
-  <div class="page-indicator" id="indicator">01 — 03</div>
-  <button id="next" onclick="nextPage()">NEXT →</button>
+<div class="controls">
+  <button onclick="prevPage()">← PREV</button>
+  <span id="pageIndicator">01 / 03</span>
+  <button onclick="nextPage()">NEXT →</button>
 </div>
-
-<footer class="site-footer">
-  A PLACE FOR LITTLE MEMORIES
-</footer>
 
 <script>
 const spreads = [
   {
     left: `
-      <div class="page-label">PERSONAL COLLECTION</div>
-      <h1 class="page-title">Youngjun<br>Archive.</h1>
-      <p class="page-subtitle">
-        A collection of moments.<br>
-        2026 — and beyond.
-      </p>
-      <div class="page-number">
-        <span>YJ ARCHIVE</span>
-        <span>01</span>
-      </div>
+      <div class="eyebrow">ARCHIVE / 001</div>
+      <h1>YOUNGJUN<br>RECORD</h1>
+      <div class="rule"></div>
+      <p class="date">A COLLECTION OF MOMENTS</p>
+      <p>一些喜欢、一些记录，<br>一些不想忘记的瞬间。</p>
+      <div class="page-number">01</div>
     `,
     right: `
-      <div class="page-label">WELCOME</div>
-      <div class="chapter-number">01</div>
+      <div class="eyebrow">INTRODUCTION</div>
+      <p class="quote">“把喜欢的瞬间，<br>好好收藏起来。”</p>
       <div class="rule"></div>
-      <h2 class="page-heading">Dear, Youngjun.</h2>
-      <p class="page-text">
-        Some moments pass quietly.<br>
-        Some moments stay with us.<br><br>
-        This is a little place<br>
-        to keep them.
-      </p>
-      <div class="page-number">
-        <span>INTRODUCTION</span>
-        <span>02</span>
-      </div>
+      <p>这里是一个私人档案。<br>
+      用照片、文字和日期，<br>
+      记录关于他的碎片。</p>
+      <p class="small-text">PERSONAL ARCHIVE<br>EST. 2026</p>
+      <div class="page-number">02</div>
     `
   },
-
   {
     left: `
-      <div class="page-label">CHAPTER 01 / PHOTOGRAPHS</div>
-      <div class="photo-frame">
-        <div class="photo-placeholder">PHOTO 01</div>
-      </div>
-      <div class="page-number">
-        <span>PHOTO ARCHIVE</span>
-        <span>03</span>
-      </div>
+      <div class="eyebrow">A LITTLE NOTE</div>
+      <h2>오늘의 기록</h2>
+      <p class="date">A SMALL MOMENT</p>
+      <div class="rule"></div>
+      <p>偶尔会有一些很小的瞬间，<br>
+      没有什么特别的理由，<br>
+      但就是想记下来。</p>
+      <p>可能是一句话，<br>
+      也可能只是某天的笑容。</p>
+      <div class="page-number">03</div>
     `,
     right: `
-      <div class="page-label">A MOMENT TO KEEP</div>
-      <div class="chapter-number">02</div>
-      <h2 class="page-heading">Little things.</h2>
-      <p class="page-text">
-        Photographs, small details,<br>
-        and moments worth returning to.<br><br>
-        Collected here,<br>
-        one by one.
-      </p>
-      <div class="rule"></div>
-      <p class="page-subtitle">PHOTO / DAILY / MEMORY</p>
-      <div class="page-number">
-        <span>COLLECTED MOMENTS</span>
-        <span>04</span>
+      <div class="eyebrow">HANDWRITTEN</div>
+      <div class="handwriting-box">
+        <img src="yyj-handwriting.png" alt="Youngjun handwritten Korean note">
       </div>
+      <div class="rule"></div>
+      <p class="small-text" style="text-align:center">
+        AN ORIGINAL HANDWRITTEN MOMENT
+      </p>
+      <p style="text-align:center">留住原本的笔迹。</p>
+      <div class="page-number">04</div>
     `
   },
-
   {
     left: `
-      <div class="page-label">CHAPTER 02 / NOTES</div>
-      <div class="chapter-number">03</div>
-      <h2 class="page-heading">To remember.</h2>
-      <p class="page-text">
-        A date, a song,<br>
-        a sentence, a feeling.<br><br>
-        Ordinary things,<br>
-        kept for another day.
-      </p>
-      <div class="page-number">
-        <span>NOTES & RECORDS</span>
-        <span>05</span>
-      </div>
+      <div class="eyebrow">PHOTO / MEMORY</div>
+      <div class="photo-placeholder">PHOTO SPACE</div>
+      <p class="date">A DAY TO REMEMBER</p>
+      <div class="page-number">05</div>
     `,
     right: `
-      <div class="page-label">END OF THIS VOLUME</div>
-      <h1 class="page-title" style="font-size:46px;">Until<br>next time.</h1>
-      <p class="page-subtitle">
-        There are still many<br>
-        moments to come.
-      </p>
-      <div class="page-number">
-        <span>YOUNGJUN ARCHIVE</span>
-        <span>06</span>
-      </div>
+      <div class="eyebrow">NOTES</div>
+      <h2>Somewhere<br>in my memory.</h2>
+      <div class="rule"></div>
+      <p>以后想放进来的照片、<br>
+      视频截图、日常记录，<br>
+      都可以慢慢收进这里。</p>
+      <p class="small-text">END OF SPREAD</p>
+      <div class="page-number">06</div>
     `
   }
 ];
@@ -399,18 +383,14 @@ function renderSpread() {
   book.style.opacity = "0";
 
   setTimeout(() => {
-    document.getElementById("left-page").innerHTML = spreads[current].left;
-    document.getElementById("right-page").innerHTML = spreads[current].right;
-
-    document.getElementById("indicator").textContent =
-      String(current + 1).padStart(2, "0") + " — " +
+    document.getElementById("leftPage").innerHTML = spreads[current].left;
+    document.getElementById("rightPage").innerHTML = spreads[current].right;
+    document.getElementById("pageIndicator").textContent =
+      String(current + 1).padStart(2, "0") + " / " +
       String(spreads.length).padStart(2, "0");
 
-    document.getElementById("prev").disabled = current === 0;
-    document.getElementById("next").disabled = current === spreads.length - 1;
-
     book.style.opacity = "1";
-  }, 150);
+  }, 180);
 }
 
 function nextPage() {
