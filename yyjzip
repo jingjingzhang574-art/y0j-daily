@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>my little desktop ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: #e9edf2;
+  color: #4c5260;
+}
+
+/* 横屏桌面 */
+.desktop {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-width: 760px;
+  min-height: 480px;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(230,239,250,.18), rgba(245,240,250,.12));
+}
+
+/* 壁纸 */
+#wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(135deg, #dfeaf3, #f2eff8 55%, #e8edf4);
+  background-size: cover;
+  background-position: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgba(255,255,255,.08);
+}
+
+/* 顶部菜单栏 */
+.menu-bar {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 17px;
+  background: rgba(255,255,255,.64);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom: 1px solid rgba(255,255,255,.6);
+  font-size: 12px;
+}
+
+.menu-left, .menu-right {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  white-space: nowrap;
+}
+
+.apple {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.menu-name {
+  font-weight: 600;
+}
+
+/* 桌面图标 */
+.desktop-icons {
+  position: absolute;
+  z-index: 5;
+  right: 25px;
+  top: 55px;
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.desktop-icon {
+  width: 78px;
+  text-align: center;
+  cursor: pointer;
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(0,0,0,.28);
+  font-size: 11px;
+}
+
+.desktop-icon .emoji {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 6px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(255,255,255,.68);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 4px 15px rgba(50,60,80,.12);
+  font-size: 27px;
+  text-shadow: none;
+}
+
+/* Dock */
+.dock {
+  position: absolute;
+  z-index: 30;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 15px;
+  border-radius: 21px;
+  background: rgba(255,255,255,.56);
+  border: 1px solid rgba(255,255,255,.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 7px 28px rgba(50,60,80,.13);
+}
+
+.dock-item {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 25px;
+  transition: .2s;
+}
+
+.dock-item:hover {
+  transform: translateY(-7px) scale(1.1);
+  background: rgba(255,255,255,.65);
+}
+
+.dock-divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(100,110,130,.2);
+}
+
+/* 窗口 */
+.window {
+  position: absolute;
+  z-index: 15;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, 75vw);
+  height: min(390px, 70vh);
+  min-width: 300px;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 13px;
+  background: rgba(250,251,253,.91);
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 18px 60px rgba(40,50,70,.2);
+  backdrop-filter: blur(25px);
+}
+
+.window.active {
+  display: flex;
+}
+
+.window.fullscreen {
+  width: calc(100% - 70px);
+  height: calc(100% - 90px);
+}
+
+.window-header {
+  height: 39px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 13px;
+  gap: 7px;
+  background: rgba(239,241,246,.82);
+  border-bottom: 1px solid rgba(120,130,150,.12);
+}
+
+.traffic {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.red { background: #ff716d; }
+.yellow { background: #ffc85c; }
+.green { background: #65c98a; }
+
+.window-title {
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  margin-right: 40px;
+}
+
+.window-content {
+  flex: 1;
+  padding: 22px;
+  overflow: auto;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.window-content textarea {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #596071;
+  font: inherit;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.photo-grid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.upload-label {
+  display: inline-block;
+  padding: 7px 13px;
+  border-radius: 9px;
+  background: #e9eaf5;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.playlist {
+  padding: 10px 13px;
+  margin: 9px 0;
+  border-radius: 9px;
+  background: rgba(226,231,243,.55);
+}
+
+@media (max-width: 800px) {
+  .menu-left, .menu-right {
+    gap: 9px;
+    font-size: 10px;
+  }
+
+  .desktop-icons {
+    right: 12px;
+  }
+
+  .dock {
+    gap: 7px;
+  }
+
+  .dock-item {
+    width: 38px;
+    height: 38px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="desktop">
+
+  <div id="wallpaper"></div>
+  <div class="overlay"></div>
+
+  <!-- 顶部菜单栏 -->
+  <div class="menu-bar">
+    <div class="menu-left">
+      <span class="apple"></span>
+      <span class="menu-name">Finder</span>
+      <span>File</span>
+      <span>Edit</span>
+      <span>View</span>
+      <span>Window</span>
+      <span>Help</span>
+    </div>
+
+    <div class="menu-right">
+      <span>⌕</span>
+      <span>◉</span>
+      <span>⌁ Wi-Fi</span>
+      <span>🔋</span>
+      <span id="clock">19:00</span>
+      <span id="date">12/01</span>
+    </div>
+  </div>
+
+  <!-- 桌面图标 -->
+  <div class="desktop-icons">
+    <div class="desktop-icon" onclick="openWindow('diary')">
+      <div class="emoji">📓</div>
+      <span>小狗日记本</span>
+    </div>
+
+    <div class="desktop-icon" onclick="openWindow('photos')">
+      <div class="emoji">🖼️</div>
+      <span>IMG_0001</span>
+    </div>
+
+    <div class="desktop-icon" onclick="openWindow('memo')">
+      <div class="emoji">📝</div>
+      <span>little memo</span>
+    </div>
+
+    <div class="desktop-icon" onclick="openWindow('music')">
+      <div class="emoji">🎧</div>
+      <span>playlist</span>
+    </div>
+  </div>
+
+  <!-- 日记窗口 -->
+  <div class="window" id="diary">
+    <div class="window-header">
+      <span class="traffic red" onclick="closeWindow('diary')"></span>
+      <span class="traffic yellow" onclick="minimizeWindow('diary')"></span>
+      <span class="traffic green" onclick="toggleFullscreen('diary')"></span>
+      <span class="window-title">📓 little dog diary</span>
+    </div>
+    <div class="window-content">
+      <h3>dear diary ♡</h3>
+      <textarea placeholder="今天也记录一点点生活吧……"></textarea>
+    </div>
+  </div>
+
+  <!-- 照片窗口 -->
+  <div class="window" id="photos">
+    <div class="window-header">
+      <span class="traffic red" onclick="closeWindow('photos')"></span>
+      <span class="traffic yellow" onclick="minimizeWindow('photos')"></span>
+      <span class="traffic green" onclick="toggleFullscreen('photos')"></span>
+      <span class="window-title">IMG_0001 — Photos</span>
+    </div>
+    <div class="window-content">
+      <label class="upload-label">
+        + 添加照片
+        <input type="file" accept="image/*" multiple onchange="addPhotos(event)">
+      </label>
+      <div class="photo-grid" id="photoGrid"></div>
+    </div>
+  </div>
+
+  <!-- 备忘录窗口 -->
+  <div class="window" id="memo">
+    <div class="window-header">
+      <span class="traffic red" onclick="closeWindow('memo')"></span>
+      <span class="traffic yellow" onclick="minimizeWindow('memo')"></span>
+      <span class="traffic green" onclick="toggleFullscreen('memo')"></span>
+      <span class="window-title">little memo</span>
+    </div>
+    <div class="window-content">
+      <h3>little things to remember ♡</h3>
+      <textarea placeholder="写下想记住的小事情……"></textarea>
+    </div>
+  </div>
+
+  <!-- 音乐窗口 -->
+  <div class="window" id="music">
+    <div class="window-header">
+      <span class="traffic red" onclick="closeWindow('music')"></span>
+      <span class="traffic yellow" onclick="minimizeWindow('music')"></span>
+      <span class="traffic green" onclick="toggleFullscreen('music')"></span>
+      <span class="window-title">playlist ♬</span>
+    </div>
+    <div class="window-content">
+      <h3>now playing ♡</h3>
+      <div class="playlist">🎵 song no. 01</div>
+      <div class="playlist">🎵 song no. 02</div>
+      <div class="playlist">🎵 song no. 03</div>
+      <p style="color:#999">a little playlist for my little world.</p>
+    </div>
+  </div>
+
+  <!-- Dock -->
+  <div class="dock">
+    <div class="dock-item" onclick="openWindow('diary')">📓</div>
+    <div class="dock-item" onclick="openWindow('photos')">🖼️</div>
+    <div class="dock-item" onclick="openWindow('memo')">📝</div>
+    <div class="dock-item" onclick="openWindow('music')">🎧</div>
+    <div class="dock-divider"></div>
+    <label class="dock-item" title="更换壁纸">
+      🌐
+      <input type="file" accept="image/*" onchange="changeWallpaper(event)">
+    </label>
+  </div>
+
+</div>
+
+<script>
+function openWindow(id) {
+  document.querySelectorAll('.window').forEach(w => {
+    w.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+}
+
+function closeWindow(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+function minimizeWindow(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+function toggleFullscreen(id) {
+  const win = document.getElementById(id);
+  win.classList.toggle('fullscreen');
+}
+
+function changeWallpaper(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const url = URL.createObjectURL(file);
+  document.getElementById('wallpaper').style.backgroundImage =
+    `url("${url}")`;
+}
+
+function addPhotos(event) {
+  const files = event.target.files;
+  const grid = document.getElementById('photoGrid');
+
+  Array.from(files).forEach(file => {
+    const url = URL.createObjectURL(file);
+    const img = document.createElement('img');
+    img.src = url;
+    grid.appendChild(img);
+  });
+}
+
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById('clock').textContent =
+    now.toLocaleTimeString('zh-CN', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    });
+
+  document.getElementById('date').textContent =
+    `${now.getMonth() + 1}/${now.getDate()}`;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
