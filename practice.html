@@ -277,6 +277,22 @@ p {
     padding: 10px 13px;
   }
 }
+.handwriting-note {
+  width: fit-content;
+  max-width: 90%;
+  margin: 0 auto 25px;
+  padding: 16px;
+  background: #e9ddf3;
+  box-shadow: 0 5px 15px rgba(80, 50, 100, 0.12);
+  transform: rotate(-2deg);
+}
+
+.handwriting {
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  filter: contrast(1.2);
 }</style>
 </head>
 
@@ -314,8 +330,9 @@ const spreads = [
     left: `
        <div class="eyebrow">HANDWRITTEN</div>
       <div class="handwriting-box">
-        <img src="yyj-handwriting.png" alt="Youngjun handwritten Korean note">
-      </div>
+        <div class="handwriting-note">
+  <img class="handwriting" src="yyj-handwriting.png" alt="Youngjun handwritten Korean note">
+</div>
       <div class="rule"></div>
       <p>小狗日记本📓，<br>행북。</p>
       <div class="page-number">01</div>
