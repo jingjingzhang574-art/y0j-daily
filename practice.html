@@ -209,32 +209,24 @@ body {
     line-height: 1.8;
   }
 
-  .handwriting-note {
-    padding: 10px;
-    margin-bottom: 24px;
-  }
+.handwriting-note {
+  width: fit-content;
+  max-width: 100%;
+  padding: 12px;
+  margin: 0 auto 22px;
+  background: #f0eafa;
+  box-shadow: 0 3px 12px rgba(100, 80, 130, .08);
+  transform: rotate(-1.5deg);
+  border: 1px solid #f5f0fb;
+}
 
-  .handwriting {
-    width: 100%;
-    max-width: 220px;
-  }
-
-  .left-page .page-number {
-    left: 20px;
-  }
-
-  .right-page .page-number {
-    right: 20px;
-  }
-
-  .controls {
-    gap: 14px;
-  }
-
-  .controls button {
-    padding: 10px 12px;
-    font-size: 9px;
-  }
+.handwriting {
+  display: block;
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: contrast(1.35);
 }
 </style>
 </head>
@@ -263,6 +255,12 @@ const spreads = [
 /* 01 */
 `
 <div class="page left-page">
+  <div class="handwriting-note">
+    <img class="handwriting"
+      src="yyj-handwriting.png"
+      alt="Youngjun handwritten Korean note">
+  </div>
+
   <p class="date">A COLLECTION OF MOMENTS</p>
   <p class="main-text">
     小狗日记本 📓，<br>
@@ -273,14 +271,6 @@ const spreads = [
   </p>
   <div class="page-number">01</div>
 </div>
-
-<div class="page right-page">
-  <div class="handwriting-note">
-    <img class="handwriting"
-      src="yyj-handwriting.png"
-      alt="Youngjun handwritten Korean note">
-  </div>
-
   <p class="date">A LITTLE NOTE</p>
   <p class="small-text">
     a little piece of his handwriting,<br>
