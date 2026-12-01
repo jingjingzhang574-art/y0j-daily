@@ -4,709 +4,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>my little desktop ♡</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  overflow: hidden;
-  font-family: "Helvetica Neue", Arial, sans-serif;
-  background: #e9edf2;
-  color: #4c5260;
-}
-
-/* 横屏桌面 */
-.desktop {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  min-width: 760px;
-  min-height: 480px;
-  overflow: hidden;
-  background:
-    linear-gradient(135deg, rgba(230,239,250,.18), rgba(245,240,250,.12));
-}
-
-/* 壁纸 */
-#wallpaper {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    linear-gradient(135deg, #dfeaf3, #f2eff8 55%, #e8edf4);
-  background-size: cover;
-  background-position: center;
-}
-
-.overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: rgba(255,255,255,.08);
-}
-
-/* 顶部菜单栏 */
-.menu-bar {
-  position: absolute;
-  z-index: 20;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 29px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 17px;
-  background: rgba(255,255,255,.64);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border-bottom: 1px solid rgba(255,255,255,.6);
-  font-size: 12px;
-}
-
-.menu-left, .menu-right {
-  display: flex;
-  align-items: center;
-  gap: 17px;
-  white-space: nowrap;
-}
-
-.apple {
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.menu-name {
-  font-weight: 600;
-}
-
-/* 桌面图标 */
-.desktop-icons {
-  position: absolute;
-  z-index: 5;
-  right: 25px;
-  top: 55px;
-  display: flex;
-  flex-direction: column;
-  gap: 23px;
-}
-
-.desktop-icon {
-  width: 78px;
-  text-align: center;
-  cursor: pointer;
-  color: #fff;
-  text-shadow: 0 1px 5px rgba(0,0,0,.28);
-  font-size: 11px;
-}
-
-.desktop-icon .emoji {
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 6px;
-  display: grid;
-  place-items: center;
-  border-radius: 13px;
-  background: rgba(255,255,255,.68);
-  backdrop-filter: blur(15px);
-  box-shadow: 0 4px 15px rgba(50,60,80,.12);
-  font-size: 27px;
-  text-shadow: none;
-}
-
-/* Dock */
-.dock {
-  position: absolute;
-  z-index: 30;
-  bottom: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 9px 15px;
-  border-radius: 21px;
-  background: rgba(255,255,255,.56);
-  border: 1px solid rgba(255,255,255,.75);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  box-shadow: 0 7px 28px rgba(50,60,80,.13);
-}
-
-.dock-item {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  cursor: pointer;
-  font-size: 25px;
-  transition: .2s;
-}
-
-.dock-item:hover {
-  transform: translateY(-7px) scale(1.1);
-  background: rgba(255,255,255,.65);
-}
-
-.dock-divider {
-  width: 1px;
-  height: 32px;
-  background: rgba(100,110,130,.2);
-}
-
-/* 原有窗口 */
-.window {
-  position: absolute;
-  z-index: 15;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: min(560px, 75vw);
-  height: min(390px, 70vh);
-  min-width: 300px;
-  display: none;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 13px;
-  background: rgba(250,251,253,.91);
-  border: 1px solid rgba(255,255,255,.9);
-  box-shadow: 0 18px 60px rgba(40,50,70,.2);
-  backdrop-filter: blur(25px);
-}
-
-.window.active {
-  display: flex;
-}
-
-.window.fullscreen {
-  width: calc(100% - 70px);
-  height: calc(100% - 90px);
-}
-
-.window-header {
-  height: 39px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  padding: 0 13px;
-  gap: 7px;
-  background: rgba(239,241,246,.82);
-  border-bottom: 1px solid rgba(120,130,150,.12);
-}
-
-.traffic {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.red { background: #ff716d; }
-.yellow { background: #ffc85c; }
-.green { background: #65c98a; }
-
-.window-title {
-  flex: 1;
-  text-align: center;
-  font-size: 12px;
-  margin-right: 40px;
-}
-
-.window-content {
-  flex: 1;
-  padding: 22px;
-  overflow: auto;
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.window-content textarea {
-  width: 100%;
-  height: 100%;
-  min-height: 180px;
-  resize: none;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: #596071;
-  font: inherit;
-}
-
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.photo-grid img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 9px;
-}
-
-.upload-label {
-  display: inline-block;
-  padding: 7px 13px;
-  border-radius: 9px;
-  background: #e9eaf5;
-  cursor: pointer;
-  font-size: 12px;
-}
-
-input[type="file"] {
-  display: none;
-}
-
-.playlist {
-  padding: 10px 13px;
-  margin: 9px 0;
-  border-radius: 9px;
-  background: rgba(226,231,243,.55);
-}
-
-/* ==================================================
-   新增：PLUS CHAT UI
-   所有样式使用 pc- 前缀，不影响原有桌面
-================================================== */
-
-#pluschat {
-  width: min(720px, 86vw);
-  height: min(590px, 82vh);
-  min-width: 340px;
-  background: #f7f8fc;
-  border-radius: 17px;
-  overflow: hidden;
-}
-
-#pluschat.fullscreen {
-  width: calc(100% - 70px);
-  height: calc(100% - 90px);
-}
-
-.pc-body {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  flex-direction: column;
-  background: #f7f8fc;
-  color: #41485a;
-  overflow: hidden;
-  padding: 0;
-}
-
-/* 内容显示区域 */
-.pc-page {
-  display: none;
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 20px;
-}
-
-.pc-page.active {
-  display: block;
-}
-
-/* 首页 */
-.pc-home-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 17px;
-}
-
-.pc-profile {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-.pc-avatar {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #d9e6f9, #e9e0f6);
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  overflow: hidden;
-}
-
-.pc-profile-name {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.pc-profile-sub {
-  font-size: 11px;
-  color: #9ba2b2;
-}
-
-.pc-home-cover {
-  width: 100%;
-  height: 205px;
-  border-radius: 15px;
-  overflow: hidden;
-  position: relative;
-  background: linear-gradient(135deg, #dbe7f7, #e8e5f3, #f4edf5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 17px;
-}
-
-.pc-cover-placeholder {
-  text-align: center;
-  color: #8795b1;
-}
-
-.pc-cover-placeholder .pc-cover-icon {
-  font-size: 40px;
-  opacity: .75;
-}
-
-.pc-cover-placeholder p {
-  margin: 5px 0 0;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.pc-welcome {
-  padding: 16px;
-  background: #fff;
-  border-radius: 14px;
-  margin-bottom: 18px;
-}
-
-.pc-small-label {
-  font-size: 10px;
-  color: #a1a7b6;
-  letter-spacing: 1.3px;
-}
-
-.pc-welcome h2 {
-  margin: 5px 0;
-  font-size: 20px;
-  font-weight: 600;
-  color: #444c60;
-}
-
-.pc-welcome p {
-  margin: 0;
-  font-size: 12px;
-  color: #9299a8;
-}
-
-.pc-section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 18px 0 11px;
-}
-
-.pc-section-heading h3 {
-  font-size: 13px;
-  margin: 0;
-  font-weight: 600;
-}
-
-.pc-section-heading span {
-  font-size: 10px;
-  color: #a0a6b4;
-}
-
-.pc-quick-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.pc-quick-card {
-  background: #fff;
-  padding: 14px;
-  border-radius: 13px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.pc-quick-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 18px rgba(80,100,140,.08);
-}
-
-.pc-quick-icon {
-  font-size: 22px;
-  margin-bottom: 6px;
-}
-
-.pc-quick-card strong {
-  display: block;
-  font-size: 12px;
-}
-
-.pc-quick-card small {
-  display: block;
-  color: #a0a6b4;
-  font-size: 10px;
-  margin-top: 3px;
-}
-
-/* DM 页面 */
-.pc-page-title {
-  margin-bottom: 17px;
-}
-
-.pc-page-title h2 {
-  margin: 3px 0;
-  font-size: 19px;
-}
-
-.pc-page-title p {
-  margin: 0;
-  font-size: 11px;
-  color: #9ca3b2;
-}
-
-.pc-date-label {
-  text-align: center;
-  font-size: 10px;
-  color: #a3a9b6;
-  margin: 17px 0;
-}
-
-.pc-chat-row {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  margin-bottom: 14px;
-}
-
-.pc-chat-avatar {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #dce8f7, #e9e2f5);
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-}
-
-.pc-chat-bubble {
-  max-width: 78%;
-  background: white;
-  border-radius: 4px 14px 14px 14px;
-  padding: 11px 13px;
-  font-size: 12px;
-  line-height: 1.7;
-  box-shadow: 0 2px 7px rgba(70,90,120,.04);
-}
-
-.pc-chat-time {
-  font-size: 9px;
-  color: #b0b5c0;
-  margin-top: 4px;
-}
-
-.pc-chat-photo {
-  width: 170px;
-  height: 185px;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #dce8f7, #e9e5f3);
-  display: grid;
-  place-items: center;
-  color: #8794af;
-  font-size: 30px;
-  margin-top: 5px;
-}
-
-.pc-chat-photo-caption {
-  color: #9aa1b0;
-  font-size: 10px;
-  margin-top: 6px;
-}
-
-/* POST 页面 */
-.pc-post-card {
-  background: white;
-  border-radius: 14px;
-  padding: 14px;
-  margin-bottom: 14px;
-  box-shadow: 0 2px 10px rgba(70,90,120,.035);
-}
-
-.pc-post-head {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.pc-post-head .pc-chat-avatar {
-  width: 35px;
-  height: 35px;
-}
-
-.pc-post-author {
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.pc-post-date {
-  font-size: 10px;
-  color: #a5abba;
-}
-
-.pc-post-text {
-  font-size: 12px;
-  line-height: 1.8;
-  white-space: pre-wrap;
-}
-
-.pc-post-image-placeholder {
-  height: 190px;
-  border-radius: 11px;
-  margin-top: 11px;
-  background: linear-gradient(140deg, #e0e9f7, #ece7f5, #f2edf5);
-  display: grid;
-  place-items: center;
-  color: #8996b1;
-  font-size: 28px;
-}
-
-.pc-post-footer {
-  display: flex;
-  gap: 16px;
-  color: #a5abba;
-  font-size: 10px;
-  margin-top: 12px;
-}
-
-/* ALBUM 页面 */
-.pc-album-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-}
-
-.pc-album-tile {
-  aspect-ratio: 1;
-  border-radius: 11px;
-  background: linear-gradient(140deg, #dfeaf7, #eae5f4, #f1edf6);
-  display: grid;
-  place-items: center;
-  color: #8794af;
-  font-size: 24px;
-  overflow: hidden;
-  position: relative;
-}
-
-.pc-album-tile:nth-child(2n) {
-  background: linear-gradient(140deg, #e5e9f4, #e9e2f4);
-}
-
-.pc-album-tile:nth-child(3n) {
-  background: linear-gradient(140deg, #e1eaf4, #f1e8f4);
-}
-
-.pc-album-tile small {
-  position: absolute;
-  bottom: 8px;
-  left: 8px;
-  color: #8893a8;
-  font-size: 9px;
-}
-
-/* 底部导航 */
-.pc-bottom-nav {
-  height: 66px;
-  flex-shrink: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  align-items: center;
-  background: rgba(255,255,255,.96);
-  border-top: 1px solid #eceef4;
-  padding: 4px 9px 7px;
-}
-
-.pc-nav-item {
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  color: #a3a9b6;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  height: 52px;
-  font-family: inherit;
-  transition: .15s;
-}
-
-.pc-nav-item .pc-nav-icon {
-  font-size: 19px;
-  line-height: 1;
-}
-
-.pc-nav-item .pc-nav-label {
-  font-size: 9px;
-  letter-spacing: .3px;
-}
-
-.pc-nav-item.active {
-  color: #8198c9;
-}
-
-.pc-nav-item:hover {
-  color: #8198c9;
-}
-
-/* Plus Chat 桌面图标 */
-.pc-desktop-icon .emoji {
-  background: rgba(255,255,255,.78);
-}
-
-@media (max-width: 800px) {
-  .menu-left, .menu-right {
-    gap: 9px;
-    font-size: 10px;
-  }
-
-  .desktop-icons {
-    right: 12px;
-  }
-
-  .dock {
-    gap: 7px;
-  }
-
-  .dock-item {
-    width: 38px;
-    height: 38px;
-  }
-
-  #pluschat {
-    width: 86vw;
-    height: 80vh;
-  }
-
-  .pc-page {
-    padding: 14px;
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;font-family:"Helvetica Neue",Arial,sans-serif;background:#e9edf2;color:#4c5260}
+.desktop{position:relative;width:100vw;height:100vh;min-width:760px;min-height:480px;overflow:hidden;background:linear-gradient(135deg,rgba(230,239,250,.18),rgba(245,240,250,.12))}
+#wallpaper{position:absolute;inset:0;z-index:0;background:linear-gradient(135deg,#dfeaf3,#f2eff8 55%,#e8edf4);background-size:cover;background-position:center}
+.overlay{position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(255,255,255,.08)}
+.menu-bar{position:absolute;z-index:20;top:0;left:0;width:100%;height:29px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;background:rgba(255,255,255,.64);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,255,255,.6);font-size:12px}
+.menu-left,.menu-right{display:flex;align-items:center;gap:17px;white-space:nowrap}.apple{font-size:18px;font-weight:600}.menu-name{font-weight:600}
+.desktop-icons{position:absolute;z-index:5;right:25px;top:55px;display:flex;flex-direction:column;gap:20px}
+.desktop-icon{width:78px;text-align:center;cursor:pointer;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.28);font-size:11px}
+.desktop-icon .emoji{width:48px;height:48px;margin:0 auto 6px;display:grid;place-items:center;border-radius:13px;background:rgba(255,255,255,.68);backdrop-filter:blur(15px);box-shadow:0 4px 15px rgba(50,60,80,.12);font-size:27px;text-shadow:none}
+.dock{position:absolute;z-index:30;bottom:15px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:9px 15px;border-radius:21px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 7px 28px rgba(50,60,80,.13)}
+.dock-item{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;cursor:pointer;font-size:25px;transition:.2s}.dock-item:hover{transform:translateY(-7px) scale(1.1);background:rgba(255,255,255,.65)}.dock-divider{width:1px;height:32px;background:rgba(100,110,130,.2)}
+.window{position:absolute;z-index:15;top:50%;left:50%;transform:translate(-50%,-50%);width:min(560px,75vw);height:min(390px,70vh);min-width:300px;display:none;flex-direction:column;overflow:hidden;border-radius:13px;background:rgba(250,251,253,.91);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 60px rgba(40,50,70,.2);backdrop-filter:blur(25px)}
+.window.active{display:flex}.window.fullscreen{width:calc(100% - 70px);height:calc(100% - 90px)}
+.window-header{height:39px;flex-shrink:0;display:flex;align-items:center;padding:0 13px;gap:7px;background:rgba(239,241,246,.82);border-bottom:1px solid rgba(120,130,150,.12)}
+.traffic{width:11px;height:11px;border-radius:50%;cursor:pointer}.red{background:#ff716d}.yellow{background:#ffc85c}.green{background:#65c98a}.window-title{flex:1;text-align:center;font-size:12px;margin-right:40px}
+.window-content{flex:1;padding:22px;overflow:auto;font-size:13px;line-height:1.8}.window-content textarea{width:100%;height:100%;min-height:180px;resize:none;border:none;outline:none;background:transparent;color:#596071;font:inherit}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.photo-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}.upload-label{display:inline-block;padding:7px 13px;border-radius:9px;background:#e9eaf5;cursor:pointer;font-size:12px}input[type=file]{display:none}
+
+/* 桌面小组件 */
+.widget-area{position:absolute;z-index:4;top:58px;left:26px;display:grid;grid-template-columns:176px 224px;gap:12px;align-items:start;color:#414653;text-shadow:none}
+.widget-left-stack{display:flex;flex-direction:column;gap:12px}.apple-widget{border-radius:17px;box-shadow:0 8px 28px rgba(50,60,80,.12);overflow:hidden;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.calendar-widget{background:rgba(255,255,255,.88);padding:14px 13px 12px}.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.calendar-month{font-size:13px;font-weight:700;color:#343844}.calendar-year{font-size:10px;color:#9298a6}.calendar-week,.calendar-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.calendar-week{font-size:9px;color:#969ba8;margin-bottom:5px}.calendar-days span{font-size:10px;padding:5px 0;border-radius:50%;color:#4e5360}.calendar-days span.muted{color:#c2c6cf}.calendar-days span.today{background:#e84e59;color:white;font-weight:700}
+.weather-widget{min-height:122px;background:linear-gradient(145deg,rgba(230,239,250,.92),rgba(247,243,251,.88));padding:13px;color:#54647a}.weather-top{display:flex;justify-content:space-between;align-items:center}.weather-city{font-size:11px;font-weight:600}.weather-icon{font-size:27px}.weather-temp{font-size:27px;font-weight:300;line-height:1.1}.weather-desc{font-size:10px;color:#8491a5;margin-top:2px}.weather-note{font-size:9px;color:#9aa5b4;margin-top:9px}
+.music-widget{width:224px;background:rgba(255,255,255,.9);padding:12px;display:flex;flex-direction:column;gap:9px}.music-widget-title{font-size:11px;font-weight:700;color:#4a4e5a;display:flex;align-items:center;gap:5px}.now-playing{display:flex;gap:9px;align-items:center;background:#f0edf5;border-radius:11px;padding:8px}.music-cover{width:66px;height:66px;flex-shrink:0;border-radius:8px;background:linear-gradient(135deg,#d6c8e6,#e8dce8);display:grid;place-items:center;color:#a18fb5;font-size:23px}.music-info{min-width:0}.music-song{font-size:11px;font-weight:600;color:#555261}.music-artist{font-size:9px;color:#9893a3;margin-top:3px}.music-controls{display:flex;align-items:center;gap:8px;margin-top:8px;color:#8d849c;font-size:12px}.music-controls span:nth-child(2){font-size:16px;color:#726580}.recent-title{font-size:10px;font-weight:700;color:#777087;margin-top:1px}.recent-list{display:flex;flex-direction:column;gap:6px}.recent-row{display:flex;align-items:center;gap:7px;min-width:0}.recent-cover{width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,#ded3e7,#ece3ef);display:grid;place-items:center;color:#a092b1;font-size:12px;flex-shrink:0}.recent-text{min-width:0}.recent-song{font-size:9px;color:#5e5a68;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.recent-artist{font-size:8px;color:#a09aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.music-widget-footer{font-size:8px;color:#b2aaba;text-align:right;margin-top:1px}
+
+/* Plus Chat */
+#pluschat{width:min(720px,86vw);height:min(590px,82vh);min-width:340px;background:#f7f8fc;border-radius:17px;overflow:hidden}#pluschat.fullscreen{width:calc(100% - 70px);height:calc(100% - 90px)}
+.pc-body{display:flex;flex:1;min-height:0;flex-direction:column;background:#f7f8fc;color:#41485a;overflow:hidden;padding:0}.pc-page{display:none;flex:1;min-height:0;overflow-y:auto;padding:20px}.pc-page.active{display:block}
+.pc-home-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.pc-profile{display:flex;align-items:center;gap:11px}.pc-avatar{width:43px;height:43px;border-radius:50%;background:linear-gradient(135deg,#d9e6f9,#e9e0f6);display:grid;place-items:center;font-size:22px;overflow:hidden}.pc-profile-name{font-size:14px;font-weight:600}.pc-profile-sub{font-size:11px;color:#9ba2b2}.pc-home-cover{width:100%;height:205px;border-radius:15px;overflow:hidden;position:relative;background:linear-gradient(135deg,#dbe7f7,#e8e5f3,#f4edf5);display:flex;align-items:center;justify-content:center;margin-bottom:17px}.pc-cover-placeholder{text-align:center;color:#8795b1}.pc-cover-placeholder .pc-cover-icon{font-size:40px;opacity:.75}.pc-cover-placeholder p{margin:5px 0 0;font-size:11px;letter-spacing:1px}.pc-welcome{padding:16px;background:#fff;border-radius:14px;margin-bottom:18px}.pc-small-label{font-size:10px;color:#a1a7b6;letter-spacing:1.3px}.pc-welcome h2{margin:5px 0;font-size:20px;font-weight:600;color:#444c60}.pc-welcome p{margin:0;font-size:12px;color:#9299a8}.pc-section-heading{display:flex;align-items:center;justify-content:space-between;margin:18px 0 11px}.pc-section-heading h3{font-size:13px;margin:0;font-weight:600}.pc-section-heading span{font-size:10px;color:#a0a6b4}.pc-quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.pc-quick-card{background:#fff;padding:14px;border-radius:13px;cursor:pointer;transition:.2s}.pc-quick-card:hover{transform:translateY(-2px);box-shadow:0 5px 18px rgba(80,100,140,.08)}.pc-quick-icon{font-size:22px;margin-bottom:6px}.pc-quick-card strong{display:block;font-size:12px}.pc-quick-card small{display:block;color:#a0a6b4;font-size:10px;margin-top:3px}.pc-page-title{margin-bottom:17px}.pc-page-title h2{margin:3px 0;font-size:19px}.pc-page-title p{margin:0;font-size:11px;color:#9ca3b2}.pc-date-label{text-align:center;font-size:10px;color:#a3a9b6;margin:17px 0}.pc-chat-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:14px}.pc-chat-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#dce8f7,#e9e2f5);flex-shrink:0;display:grid;place-items:center;font-size:15px}.pc-chat-bubble{max-width:78%;background:white;border-radius:4px 14px 14px 14px;padding:11px 13px;font-size:12px;line-height:1.7;box-shadow:0 2px 7px rgba(70,90,120,.04)}.pc-chat-time{font-size:9px;color:#b0b5c0;margin-top:4px}.pc-chat-photo{width:170px;height:185px;border-radius:12px;background:linear-gradient(145deg,#dce8f7,#e9e5f3);display:grid;place-items:center;color:#8794af;font-size:30px;margin-top:5px}.pc-chat-photo-caption{color:#9aa1b0;font-size:10px;margin-top:6px}.pc-post-card{background:white;border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 2px 10px rgba(70,90,120,.035)}.pc-post-head{display:flex;gap:9px;align-items:center;margin-bottom:10px}.pc-post-head .pc-chat-avatar{width:35px;height:35px}.pc-post-author{font-size:12px;font-weight:600}.pc-post-date{font-size:10px;color:#a5abba}.pc-post-text{font-size:12px;line-height:1.8;white-space:pre-wrap}.pc-post-image-placeholder{height:190px;border-radius:11px;margin-top:11px;background:linear-gradient(140deg,#e0e9f7,#ece7f5,#f2edf5);display:grid;place-items:center;color:#8996b1;font-size:28px}.pc-post-footer{display:flex;gap:16px;color:#a5abba;font-size:10px;margin-top:12px}.pc-album-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.pc-album-tile{aspect-ratio:1;border-radius:11px;background:linear-gradient(140deg,#dfeaf7,#eae5f4,#f1edf6);display:grid;place-items:center;color:#8794af;font-size:24px;overflow:hidden;position:relative}.pc-album-tile:nth-child(2n){background:linear-gradient(140deg,#e5e9f4,#e9e2f4)}.pc-album-tile:nth-child(3n){background:linear-gradient(140deg,#e1eaf4,#f1e8f4)}.pc-album-tile small{position:absolute;bottom:8px;left:8px;color:#8893a8;font-size:9px}.pc-bottom-nav{height:66px;flex-shrink:0;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;background:rgba(255,255,255,.96);border-top:1px solid #eceef4;padding:4px 9px 7px}.pc-nav-item{border:none;background:transparent;cursor:pointer;color:#a3a9b6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:52px;font-family:inherit;transition:.15s}.pc-nav-item .pc-nav-icon{font-size:19px;line-height:1}.pc-nav-item .pc-nav-label{font-size:9px;letter-spacing:.3px}.pc-nav-item.active,.pc-nav-item:hover{color:#8198c9}.pc-desktop-icon .emoji{background:rgba(255,255,255,.78)}
+
+/* Apple Music 窗口 */
+#applemusic{width:min(650px,85vw);height:min(520px,80vh);min-width:340px;background:#fbfafc}#applemusic.fullscreen{width:calc(100% - 70px);height:calc(100% - 90px)}
+.am-body{flex:1;overflow:auto;background:#fbfafc;padding:20px;color:#333440}.am-top{display:flex;align-items:center;gap:8px;margin-bottom:18px}.am-logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,#fa5267,#e83352);display:grid;place-items:center;color:white;font-size:18px}.am-title{font-size:16px;font-weight:700}.am-subtitle{font-size:11px;color:#a1a1ad;margin-top:2px}.am-placeholder-card{border-radius:15px;background:#f2eff6;padding:15px;margin-bottom:14px}.am-placeholder-cover{height:170px;border-radius:12px;background:linear-gradient(135deg,#d8c9e4,#ece0ec);display:grid;place-items:center;color:#a390b0;font-size:35px}.am-section-title{font-size:13px;font-weight:700;margin:18px 0 10px}.am-list-row{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #efedf2}.am-list-art{width:42px;height:42px;border-radius:8px;background:linear-gradient(135deg,#e1d5e8,#f0e6ef);display:grid;place-items:center;color:#a293b0}.am-list-info{flex:1}.am-song-placeholder{font-size:12px;font-weight:600;color:#5c5967}.am-artist-placeholder{font-size:10px;color:#aaa3b1}.am-note{font-size:10px;color:#b2aab8;margin-top:12px}
+
+/* Instagram 窗口 */
+#instagram{width:min(650px,85vw);height:min(550px,82vh);min-width:340px;background:#fff}#instagram.fullscreen{width:calc(100% - 70px);height:calc(100% - 90px)}
+.ig-body{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;color:#333;overflow:hidden}.ig-topbar{height:48px;flex-shrink:0;padding:0 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee}.ig-wordmark{font-family:Georgia,serif;font-size:20px;font-weight:700}.ig-top-actions{font-size:18px;color:#777;display:flex;gap:13px}.ig-tabs{height:42px;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:28px;border-bottom:1px solid #eee}.ig-tab{border:none;background:none;color:#999;font-size:10px;letter-spacing:.5px;cursor:pointer;padding:12px 3px}.ig-tab.active{color:#333;border-bottom:2px solid #333;font-weight:700}.ig-panel{display:none;flex:1;min-height:0;overflow:auto;padding:15px}.ig-panel.active{display:block}.ig-stories{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;margin-bottom:13px}.ig-story{flex-shrink:0;text-align:center;font-size:9px;color:#777}.ig-story-ring{width:48px;height:48px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f7b74c,#e85a92,#a66bd6);margin-bottom:4px}.ig-story-inner{width:100%;height:100%;border-radius:50%;background:#f3e9f4;border:2px solid white;display:grid;place-items:center;font-size:19px}.ig-feed-card{border:1px solid #f0f0f0;border-radius:11px;overflow:hidden;margin-bottom:15px}.ig-feed-head{display:flex;align-items:center;gap:8px;padding:10px}.ig-mini-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#d9e4f3,#e9deef);display:grid;place-items:center;font-size:12px}.ig-feed-name{font-size:11px;font-weight:600}.ig-feed-image{height:220px;background:linear-gradient(140deg,#dce8f7,#e9e4f3,#f1eaf5);display:grid;place-items:center;color:#8795b1;font-size:34px}.ig-actions{display:flex;gap:11px;padding:9px 10px 2px;color:#888;font-size:16px}.ig-caption{padding:5px 10px 12px;font-size:10px;color:#777;line-height:1.6}.ig-profile-head{display:flex;align-items:center;gap:17px;padding:8px 0 18px}.ig-profile-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#dce8f7,#e9e1f3);display:grid;place-items:center;font-size:25px}.ig-profile-stats{display:flex;gap:15px;font-size:10px;color:#666}.ig-profile-stats strong{display:block;font-size:13px;text-align:center;color:#333}.ig-bio{font-size:11px;line-height:1.6;color:#666;margin-bottom:15px}.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.ig-grid-tile{aspect-ratio:1;background:linear-gradient(135deg,#dce8f7,#ece5f3);display:grid;place-items:center;color:#8995af;font-size:20px}.ig-grid-tile:nth-child(2n){background:linear-gradient(135deg,#e8dfea,#f1e7ef)}.ig-placeholder-note{font-size:10px;color:#aaa;text-align:center;margin:12px 0}
+@media(max-width:800px){.menu-left,.menu-right{gap:9px;font-size:10px}.desktop-icons{right:12px;gap:12px}.dock{gap:7px}.dock-item{width:38px;height:38px}#pluschat{width:86vw;height:80vh}.pc-page{padding:14px}.widget-area{left:12px;grid-template-columns:150px 190px;gap:8px;transform:scale(.9);transform-origin:top left}.music-widget{width:190px}.calendar-widget{padding:10px}.calendar-days span{padding:4px 0}.weather-widget{min-height:112px}}
+@media(max-height:540px){.desktop-icons{gap:8px;top:42px}.desktop-icon .emoji{width:40px;height:40px;font-size:23px}.widget-area{top:42px;transform:scale(.82);transform-origin:top left}}
 </style>
-</head>
-
-<body>
+</head><body>
 <div class="desktop">
-
   <div id="wallpaper"></div>
   <div class="overlay"></div>
 
@@ -721,7 +62,6 @@ input[type="file"] {
       <span>Window</span>
       <span>Help</span>
     </div>
-
     <div class="menu-right">
       <span>⌕</span>
       <span>◉</span>
@@ -732,32 +72,98 @@ input[type="file"] {
     </div>
   </div>
 
+  <!-- 桌面小组件：日历、天气、Apple Music -->
+  <div class="widget-area">
+    <div class="widget-left-stack">
+      <div class="apple-widget calendar-widget">
+        <div class="calendar-head">
+          <div class="calendar-month" id="calendarMonth">MONTH</div>
+          <div class="calendar-year" id="calendarYear">YEAR</div>
+        </div>
+        <div class="calendar-week">
+          <span>S</span><span>M</span><span>T</span><span>W</span>
+          <span>T</span><span>F</span><span>S</span>
+        </div>
+        <div class="calendar-days" id="calendarDays"></div>
+      </div>
+
+      <div class="apple-widget weather-widget">
+        <div class="weather-top">
+          <div>
+            <div class="weather-city">Weather</div>
+            <div class="weather-temp">--°</div>
+          </div>
+          <div class="weather-icon">☁️</div>
+        </div>
+        <div class="weather-desc">天气信息待接入</div>
+        <div class="weather-note">Weather widget · placeholder</div>
+      </div>
+    </div>
+
+    <!-- Apple Music 长方形组合组件 -->
+    <div class="apple-widget music-widget">
+      <div class="music-widget-title">
+        <span style="color:#e64d65">♫</span> Apple Music
+      </div>
+      <div class="now-playing">
+        <div class="music-cover">♫</div>
+        <div class="music-info">
+          <div class="music-song">待添加歌曲</div>
+          <div class="music-artist">歌名 · 歌手</div>
+          <div class="music-controls">
+            <span>⏮</span><span>▶</span><span>⏭</span>
+          </div>
+        </div>
+      </div>
+      <div class="recent-title">最近播放 · Recently Played</div>
+      <div class="recent-list">
+        <div class="recent-row">
+          <div class="recent-cover">♫</div>
+          <div class="recent-text">
+            <div class="recent-song">歌曲 01</div>
+            <div class="recent-artist">歌手名称</div>
+          </div>
+        </div>
+        <div class="recent-row">
+          <div class="recent-cover">♫</div>
+          <div class="recent-text">
+            <div class="recent-song">歌曲 02</div>
+            <div class="recent-artist">歌手名称</div>
+          </div>
+        </div>
+        <div class="recent-row">
+          <div class="recent-cover">♫</div>
+          <div class="recent-text">
+            <div class="recent-song">歌曲 03</div>
+            <div class="recent-artist">歌手名称</div>
+          </div>
+        </div>
+      </div>
+      <div class="music-widget-footer">
+        playback & audio will be added later ♡
+      </div>
+    </div>
+  </div>
+
   <!-- 桌面图标 -->
   <div class="desktop-icons">
     <div class="desktop-icon" onclick="openWindow('diary')">
-      <div class="emoji">📓</div>
-      <span>小狗日记本</span>
+      <div class="emoji">📓</div><span>小狗日记本</span>
     </div>
-
     <div class="desktop-icon" onclick="openWindow('photos')">
-      <div class="emoji">🖼️</div>
-      <span>IMG_0001</span>
+      <div class="emoji">🖼️</div><span>IMG_0001</span>
     </div>
-
     <div class="desktop-icon" onclick="openWindow('memo')">
-      <div class="emoji">📝</div>
-      <span>little memo</span>
+      <div class="emoji">📝</div><span>little memo</span>
     </div>
-
-    <div class="desktop-icon" onclick="openWindow('music')">
-      <div class="emoji">🎧</div>
-      <span>playlist</span>
+    <div class="desktop-icon" onclick="openWindow('applemusic')">
+      <div class="emoji">🎵</div><span>Apple Music</span>
     </div>
-
-    <!-- 新增 Plus Chat 图标 -->
+    <div class="desktop-icon" onclick="openWindow('instagram')">
+      <div class="emoji">📷</div><span>Instagram</span>
+    </div>
     <div class="desktop-icon pc-desktop-icon" onclick="openWindow('pluschat')">
-      <div class="emoji">💬</div>
-      <span>Plus Chat</span>
+      <div class="emoji">💬</div><span>Plus Chat</span>
     </div>
   </div>
 
@@ -806,41 +212,139 @@ input[type="file"] {
     </div>
   </div>
 
-  <!-- 音乐窗口 -->
-  <div class="window" id="music">
+  <!-- Apple Music 窗口 -->
+  <div class="window" id="applemusic">
     <div class="window-header">
-      <span class="traffic red" onclick="closeWindow('music')"></span>
-      <span class="traffic yellow" onclick="minimizeWindow('music')"></span>
-      <span class="traffic green" onclick="toggleFullscreen('music')"></span>
-      <span class="window-title">playlist ♬</span>
+      <span class="traffic red" onclick="closeWindow('applemusic')"></span>
+      <span class="traffic yellow" onclick="minimizeWindow('applemusic')"></span>
+      <span class="traffic green" onclick="toggleFullscreen('applemusic')"></span>
+      <span class="window-title">♫ Apple Music</span>
     </div>
-    <div class="window-content">
-      <h3>now playing ♡</h3>
-      <div class="playlist">🎵 song no. 01</div>
-      <div class="playlist">🎵 song no. 02</div>
-      <div class="playlist">🎵 song no. 03</div>
-      <p style="color:#999">a little playlist for my little world.</p>
+    <div class="am-body">
+      <div class="am-top">
+        <div class="am-logo">♫</div>
+        <div>
+          <div class="am-title">Apple Music</div>
+          <div class="am-subtitle">your music space · UI preview</div>
+        </div>
+      </div>
+      <div class="am-placeholder-card">
+        <div class="am-placeholder-cover">♫</div>
+        <div class="am-section-title">Now Playing</div>
+        <div class="am-song-placeholder">歌曲名称待添加</div>
+        <div class="am-artist-placeholder">歌手名称待添加</div>
+        <div class="am-note">
+          Audio player, album artwork and playback controls will be set up later.
+        </div>
+      </div>
+      <div class="am-section-title">Recently Played</div>
+      <div class="am-list-row">
+        <div class="am-list-art">♫</div>
+        <div class="am-list-info">
+          <div class="am-song-placeholder">歌曲 01</div>
+          <div class="am-artist-placeholder">歌手名称</div>
+        </div>
+      </div>
+      <div class="am-list-row">
+        <div class="am-list-art">♫</div>
+        <div class="am-list-info">
+          <div class="am-song-placeholder">歌曲 02</div>
+          <div class="am-artist-placeholder">歌手名称</div>
+        </div>
+      </div>
+      <div class="am-list-row">
+        <div class="am-list-art">♫</div>
+        <div class="am-list-info">
+          <div class="am-song-placeholder">歌曲 03</div>
+          <div class="am-artist-placeholder">歌手名称</div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- ==================================================
-       新增 PLUS CHAT 窗口
-  ================================================== -->
+  <!-- Instagram 窗口 -->
+  <div class="window" id="instagram">
+    <div class="window-header">
+      <span class="traffic red" onclick="closeWindow('instagram')"></span>
+      <span class="traffic yellow" onclick="minimizeWindow('instagram')"></span>
+      <span class="traffic green" onclick="toggleFullscreen('instagram')"></span>
+      <span class="window-title">Instagram</span>
+    </div>
+    <div class="ig-body">
+      <div class="ig-topbar">
+        <div class="ig-wordmark">Instagram</div>
+        <div class="ig-top-actions"><span>♡</span><span>✉</span></div>
+      </div>
+      <div class="ig-tabs">
+        <button class="ig-tab active" onclick="switchInstagramTab('home',this)">HOME</button>
+        <button class="ig-tab" onclick="switchInstagramTab('profile',this)">PROFILE</button>
+      </div>
+      <section class="ig-panel active" id="ig-home">
+        <div class="ig-stories">
+          <div class="ig-story">
+            <div class="ig-story-ring"><div class="ig-story-inner">♡</div></div>
+            your story
+          </div>
+          <div class="ig-story">
+            <div class="ig-story-ring"><div class="ig-story-inner">☁</div></div>
+            story 01
+          </div>
+          <div class="ig-story">
+            <div class="ig-story-ring"><div class="ig-story-inner">✧</div></div>
+            story 02
+          </div>
+          <div class="ig-story">
+            <div class="ig-story-ring"><div class="ig-story-inner">♡</div></div>
+            story 03
+          </div>
+        </div>
+        <div class="ig-feed-card">
+          <div class="ig-feed-head">
+            <div class="ig-mini-avatar">♡</div>
+            <div class="ig-feed-name">username · Instagram archive</div>
+          </div>
+          <div class="ig-feed-image">▧</div>
+          <div class="ig-actions">♡　◯　↗</div>
+          <div class="ig-caption">
+            <strong>username</strong>　这里先留作帖子内容、照片和文字的占位框。以后再添加你想收藏的内容。
+          </div>
+        </div>
+        <div class="ig-placeholder-note">Your Instagram archive preview ♡</div>
+      </section>
+      <section class="ig-panel" id="ig-profile">
+        <div class="ig-profile-head">
+          <div class="ig-profile-avatar">♡</div>
+          <div class="ig-profile-stats">
+            <div><strong>0</strong>posts</div>
+            <div><strong>0</strong>followers</div>
+            <div><strong>0</strong>following</div>
+          </div>
+        </div>
+        <div class="ig-bio">
+          username<br>Instagram photo archive ♡<br>little moments saved here
+        </div>
+        <div class="ig-grid">
+          <div class="ig-grid-tile">▧</div>
+          <div class="ig-grid-tile">♡</div>
+          <div class="ig-grid-tile">✧</div>
+          <div class="ig-grid-tile">☁</div>
+          <div class="ig-grid-tile">▧</div>
+          <div class="ig-grid-tile">♡</div>
+        </div>
+        <div class="ig-placeholder-note">Photo grid placeholders · content can be added later</div>
+      </section>
+    </div>
+  </div>  <!-- Plus Chat 窗口 -->
   <div class="window" id="pluschat">
-
-    <!-- 顶部标题 -->
     <div class="window-header">
       <span class="traffic red" onclick="closeWindow('pluschat')"></span>
       <span class="traffic yellow" onclick="minimizeWindow('pluschat')"></span>
       <span class="traffic green" onclick="toggleFullscreen('pluschat')"></span>
       <span class="window-title">Plus Chat · 윤영준</span>
     </div>
-
     <div class="pc-body">
-
       <!-- HOME -->
       <section class="pc-page active" id="pc-home">
-
         <div class="pc-home-top">
           <div class="pc-profile">
             <div class="pc-avatar">♡</div>
@@ -851,65 +355,49 @@ input[type="file"] {
           </div>
           <div style="font-size:18px;color:#a3adc2">⌕</div>
         </div>
-
-        <!-- 首页照片展示区域 -->
         <div class="pc-home-cover">
           <div class="pc-cover-placeholder">
             <div class="pc-cover-icon">☁</div>
             <p>YOUR FAVORITE MOMENTS</p>
           </div>
         </div>
-
         <div class="pc-welcome">
           <div class="pc-small-label">WELCOME TO MY ARCHIVE</div>
           <h2>A little space for YYJ ♡</h2>
           <p>Collecting little moments, one day at a time.</p>
         </div>
-
         <div class="pc-section-heading">
           <h3>Explore</h3>
           <span>take a look around ↗</span>
         </div>
-
         <div class="pc-quick-grid">
           <div class="pc-quick-card" onclick="switchPlusTab('dm')">
             <div class="pc-quick-icon">💌</div>
-            <strong>DM archive</strong>
-            <small>私信营业记录</small>
+            <strong>DM archive</strong><small>私信营业记录</small>
           </div>
-
           <div class="pc-quick-card" onclick="switchPlusTab('post')">
             <div class="pc-quick-icon">🫧</div>
-            <strong>Community</strong>
-            <small>社区发帖记录</small>
+            <strong>Community</strong><small>社区发帖记录</small>
           </div>
-
           <div class="pc-quick-card" onclick="switchPlusTab('album')">
             <div class="pc-quick-icon">🖼️</div>
-            <strong>Photo album</strong>
-            <small>照片收藏</small>
+            <strong>Photo album</strong><small>照片收藏</small>
           </div>
-
           <div class="pc-quick-card" onclick="switchPlusTab('dm')">
             <div class="pc-quick-icon">🗓️</div>
-            <strong>Recent activity</strong>
-            <small>营业时间线</small>
+            <strong>Recent activity</strong><small>营业时间线</small>
           </div>
         </div>
-
       </section>
 
       <!-- DM -->
       <section class="pc-page" id="pc-dm">
-
         <div class="pc-page-title">
           <div class="pc-small-label">PLUS CHAT</div>
           <h2>DM archive ♡</h2>
           <p>私信营业 · Messages</p>
         </div>
-
         <div class="pc-date-label">— December 01, 2026 —</div>
-
         <div class="pc-chat-row">
           <div class="pc-chat-avatar">♡</div>
           <div>
@@ -919,7 +407,6 @@ input[type="file"] {
             <div class="pc-chat-time">Today · 12:00 AM</div>
           </div>
         </div>
-
         <div class="pc-chat-row">
           <div class="pc-chat-avatar">♡</div>
           <div>
@@ -927,20 +414,16 @@ input[type="file"] {
             <div class="pc-chat-photo-caption">PHOTO · 点击后可以查看原图（后续添加）</div>
           </div>
         </div>
-
         <div class="pc-date-label">— End of record —</div>
-
       </section>
 
       <!-- POST -->
       <section class="pc-page" id="pc-post">
-
         <div class="pc-page-title">
           <div class="pc-small-label">COMMUNITY</div>
           <h2>Posts ♡</h2>
           <p>社区营业 · Feed</p>
         </div>
-
         <div class="pc-post-card">
           <div class="pc-post-head">
             <div class="pc-chat-avatar">♡</div>
@@ -949,22 +432,14 @@ input[type="file"] {
               <div class="pc-post-date">December 01 · 2026</div>
             </div>
           </div>
+          <div class="pc-post-text">这里会放他的社区帖子内容。
 
-          <div class="pc-post-text">
-这里会放他的社区帖子内容。
-
-可以记录原文、翻译、发布时间，以及对应的照片。
-          </div>
-
+可以记录原文、翻译、发布时间，以及对应的照片。</div>
           <div class="pc-post-image-placeholder">☁</div>
-
           <div class="pc-post-footer">
-            <span>♡ Like</span>
-            <span>◯ Comment</span>
-            <span>↗ Share</span>
+            <span>♡ Like</span><span>◯ Comment</span><span>↗ Share</span>
           </div>
         </div>
-
         <div class="pc-post-card">
           <div class="pc-post-head">
             <div class="pc-chat-avatar">♡</div>
@@ -973,23 +448,19 @@ input[type="file"] {
               <div class="pc-post-date">Another day · Archive</div>
             </div>
           </div>
-
           <div class="pc-post-text">
-新的营业记录可以继续排列在这里，按照时间从新到旧显示。
+            新的营业记录可以继续排列在这里，按照时间从新到旧显示。
           </div>
         </div>
-
       </section>
 
       <!-- ALBUM -->
       <section class="pc-page" id="pc-album">
-
         <div class="pc-page-title">
           <div class="pc-small-label">PHOTO COLLECTION</div>
           <h2>Album ♡</h2>
           <p>收藏的照片 · Gallery</p>
         </div>
-
         <div class="pc-album-grid">
           <div class="pc-album-tile">☁<small>PHOTO 01</small></div>
           <div class="pc-album-tile">♡<small>PHOTO 02</small></div>
@@ -998,38 +469,26 @@ input[type="file"] {
           <div class="pc-album-tile">♡<small>PHOTO 05</small></div>
           <div class="pc-album-tile">✧<small>PHOTO 06</small></div>
         </div>
-
         <p style="text-align:center;color:#a2a8b5;font-size:11px;margin-top:18px">
           little moments saved here ♡
         </p>
-
       </section>
 
-      <!-- 底部导航 -->
+      <!-- Plus Chat 底部导航 -->
       <nav class="pc-bottom-nav">
-
         <button class="pc-nav-item active" onclick="switchPlusTab('home')">
-          <span class="pc-nav-icon">⌂</span>
-          <span class="pc-nav-label">HOME</span>
+          <span class="pc-nav-icon">⌂</span><span class="pc-nav-label">HOME</span>
         </button>
-
         <button class="pc-nav-item" onclick="switchPlusTab('dm')">
-          <span class="pc-nav-icon">♡</span>
-          <span class="pc-nav-label">DM</span>
+          <span class="pc-nav-icon">♡</span><span class="pc-nav-label">DM</span>
         </button>
-
         <button class="pc-nav-item" onclick="switchPlusTab('post')">
-          <span class="pc-nav-icon">▤</span>
-          <span class="pc-nav-label">POST</span>
+          <span class="pc-nav-icon">▤</span><span class="pc-nav-label">POST</span>
         </button>
-
         <button class="pc-nav-item" onclick="switchPlusTab('album')">
-          <span class="pc-nav-icon">▧</span>
-          <span class="pc-nav-label">ALBUM</span>
+          <span class="pc-nav-icon">▧</span><span class="pc-nav-label">ALBUM</span>
         </button>
-
       </nav>
-
     </div>
   </div>
 
@@ -1038,107 +497,124 @@ input[type="file"] {
     <div class="dock-item" onclick="openWindow('diary')">📓</div>
     <div class="dock-item" onclick="openWindow('photos')">🖼️</div>
     <div class="dock-item" onclick="openWindow('memo')">📝</div>
-    <div class="dock-item" onclick="openWindow('music')">🎧</div>
+    <div class="dock-item" onclick="openWindow('applemusic')">🎵</div>
+    <div class="dock-item" onclick="openWindow('instagram')">📷</div>
     <div class="dock-divider"></div>
     <label class="dock-item" title="更换壁纸">
       🌐
       <input type="file" accept="image/*" onchange="changeWallpaper(event)">
     </label>
   </div>
-
 </div>
 
 <script>
-function openWindow(id) {
-  document.querySelectorAll('.window').forEach(w => {
-    w.classList.remove('active');
-  });
-  document.getElementById(id).classList.add('active');
+function openWindow(id){
+  document.querySelectorAll('.window').forEach(w=>w.classList.remove('active'));
+  const target=document.getElementById(id);
+  if(target)target.classList.add('active');
 }
 
-function closeWindow(id) {
-  document.getElementById(id).classList.remove('active');
+function closeWindow(id){
+  const target=document.getElementById(id);
+  if(target)target.classList.remove('active');
 }
 
-function minimizeWindow(id) {
-  document.getElementById(id).classList.remove('active');
+function minimizeWindow(id){
+  closeWindow(id);
 }
 
-function toggleFullscreen(id) {
-  const win = document.getElementById(id);
-  win.classList.toggle('fullscreen');
+function toggleFullscreen(id){
+  const win=document.getElementById(id);
+  if(win)win.classList.toggle('fullscreen');
 }
 
-function changeWallpaper(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  const url = URL.createObjectURL(file);
-  document.getElementById('wallpaper').style.backgroundImage =
-    `url("${url}")`;
+function changeWallpaper(event){
+  const file=event.target.files[0];
+  if(!file)return;
+  const url=URL.createObjectURL(file);
+  document.getElementById('wallpaper').style.backgroundImage=`url("${url}")`;
 }
 
-function addPhotos(event) {
-  const files = event.target.files;
-  const grid = document.getElementById('photoGrid');
-
-  Array.from(files).forEach(file => {
-    const url = URL.createObjectURL(file);
-    const img = document.createElement('img');
-    img.src = url;
+function addPhotos(event){
+  const files=event.target.files;
+  const grid=document.getElementById('photoGrid');
+  Array.from(files).forEach(file=>{
+    const url=URL.createObjectURL(file);
+    const img=document.createElement('img');
+    img.src=url;
     grid.appendChild(img);
   });
 }
 
-/* 新增：Plus Chat 底部导航切换 */
-function switchPlusTab(tab) {
-  // 隐藏所有 Plus Chat 页面
-  document.querySelectorAll('.pc-page').forEach(page => {
-    page.classList.remove('active');
-  });
+/* Plus Chat 页面切换 */
+function switchPlusTab(tab){
+  document.querySelectorAll('.pc-page').forEach(page=>page.classList.remove('active'));
+  const selectedPage=document.getElementById('pc-'+tab);
+  if(selectedPage)selectedPage.classList.add('active');
 
-  // 显示所选页面
-  const selectedPage = document.getElementById('pc-' + tab);
-  if (selectedPage) {
-    selectedPage.classList.add('active');
-  }
+  document.querySelectorAll('.pc-nav-item').forEach(button=>button.classList.remove('active'));
+  const navButtons=document.querySelectorAll('.pc-nav-item');
+  const tabs=['home','dm','post','album'];
+  const index=tabs.indexOf(tab);
+  if(index!==-1&&navButtons[index])navButtons[index].classList.add('active');
 
-  // 更新底部导航选中状态
-  document.querySelectorAll('.pc-nav-item').forEach(button => {
-    button.classList.remove('active');
-  });
-
-  const navButtons = document.querySelectorAll('.pc-nav-item');
-  const tabs = ['home', 'dm', 'post', 'album'];
-  const index = tabs.indexOf(tab);
-
-  if (index !== -1 && navButtons[index]) {
-    navButtons[index].classList.add('active');
-  }
-
-  // 切换页面后，回到内容顶部
-  if (selectedPage) {
-    selectedPage.scrollTop = 0;
-  }
+  if(selectedPage)selectedPage.scrollTop=0;
 }
 
-function updateClock() {
-  const now = new Date();
+/* Instagram 页面切换 */
+function switchInstagramTab(tab,button){
+  document.querySelectorAll('.ig-panel').forEach(panel=>panel.classList.remove('active'));
+  const panel=document.getElementById('ig-'+tab);
+  if(panel)panel.classList.add('active');
 
-  document.getElementById('clock').textContent =
-    now.toLocaleTimeString('zh-CN', {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false
-    });
+  document.querySelectorAll('.ig-tab').forEach(item=>item.classList.remove('active'));
+  if(button)button.classList.add('active');
+}
 
-  document.getElementById('date').textContent =
-    `${now.getMonth() + 1}/${now.getDate()}`;
+/* 顶部时钟 */
+function updateClock(){
+  const now=new Date();
+  document.getElementById('clock').textContent=now.toLocaleTimeString('zh-CN',{
+    hour:'2-digit',
+    minute:'2-digit',
+    hour12:false
+  });
+  document.getElementById('date').textContent=`${now.getMonth()+1}/${now.getDate()}`;
+}
+
+/* 自动生成当前月份日历 */
+function renderCalendar(){
+  const now=new Date();
+  const year=now.getFullYear(),month=now.getMonth();
+
+  document.getElementById('calendarMonth').textContent=
+    now.toLocaleString('en-US',{month:'long'});
+  document.getElementById('calendarYear').textContent=year;
+
+  const firstDay=new Date(year,month,1).getDay();
+  const daysInMonth=new Date(year,month+1,0).getDate();
+  const daysPrev=new Date(year,month,0).getDate();
+  const cells=[];
+
+  for(let i=0;i<firstDay;i++){
+    cells.push({day:daysPrev-firstDay+i+1,muted:true});
+  }
+
+  for(let day=1;day<=daysInMonth;day++){
+    cells.push({day,muted:false,today:day===now.getDate()});
+  }
+
+  while(cells.length<42){
+    cells.push({day:cells.length-firstDay-daysInMonth+1,muted:true});
+  }
+
+  document.getElementById('calendarDays').innerHTML=
+    cells.map(c=>`<span class="${c.muted?'muted':''} ${c.today?'today':''}">${c.day}</span>`).join('');
 }
 
 updateClock();
-setInterval(updateClock, 1000);
+setInterval(updateClock,1000);
+renderCalendar();
 </script>
-
 </body>
 </html>
