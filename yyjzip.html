@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -160,7 +159,7 @@ body {
   background: rgba(100,110,130,.2);
 }
 
-/* 窗口 */
+/* 原有窗口 */
 .window {
   position: absolute;
   z-index: 15;
@@ -271,6 +270,409 @@ input[type="file"] {
   background: rgba(226,231,243,.55);
 }
 
+/* ==================================================
+   新增：PLUS CHAT UI
+   所有样式使用 pc- 前缀，不影响原有桌面
+================================================== */
+
+#pluschat {
+  width: min(720px, 86vw);
+  height: min(590px, 82vh);
+  min-width: 340px;
+  background: #f7f8fc;
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+#pluschat.fullscreen {
+  width: calc(100% - 70px);
+  height: calc(100% - 90px);
+}
+
+.pc-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  background: #f7f8fc;
+  color: #41485a;
+  overflow: hidden;
+  padding: 0;
+}
+
+/* 内容显示区域 */
+.pc-page {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.pc-page.active {
+  display: block;
+}
+
+/* 首页 */
+.pc-home-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.pc-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.pc-avatar {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d9e6f9, #e9e0f6);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  overflow: hidden;
+}
+
+.pc-profile-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pc-profile-sub {
+  font-size: 11px;
+  color: #9ba2b2;
+}
+
+.pc-home-cover {
+  width: 100%;
+  height: 205px;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, #dbe7f7, #e8e5f3, #f4edf5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 17px;
+}
+
+.pc-cover-placeholder {
+  text-align: center;
+  color: #8795b1;
+}
+
+.pc-cover-placeholder .pc-cover-icon {
+  font-size: 40px;
+  opacity: .75;
+}
+
+.pc-cover-placeholder p {
+  margin: 5px 0 0;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.pc-welcome {
+  padding: 16px;
+  background: #fff;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+.pc-small-label {
+  font-size: 10px;
+  color: #a1a7b6;
+  letter-spacing: 1.3px;
+}
+
+.pc-welcome h2 {
+  margin: 5px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #444c60;
+}
+
+.pc-welcome p {
+  margin: 0;
+  font-size: 12px;
+  color: #9299a8;
+}
+
+.pc-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0 11px;
+}
+
+.pc-section-heading h3 {
+  font-size: 13px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.pc-section-heading span {
+  font-size: 10px;
+  color: #a0a6b4;
+}
+
+.pc-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.pc-quick-card {
+  background: #fff;
+  padding: 14px;
+  border-radius: 13px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.pc-quick-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(80,100,140,.08);
+}
+
+.pc-quick-icon {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.pc-quick-card strong {
+  display: block;
+  font-size: 12px;
+}
+
+.pc-quick-card small {
+  display: block;
+  color: #a0a6b4;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+/* DM 页面 */
+.pc-page-title {
+  margin-bottom: 17px;
+}
+
+.pc-page-title h2 {
+  margin: 3px 0;
+  font-size: 19px;
+}
+
+.pc-page-title p {
+  margin: 0;
+  font-size: 11px;
+  color: #9ca3b2;
+}
+
+.pc-date-label {
+  text-align: center;
+  font-size: 10px;
+  color: #a3a9b6;
+  margin: 17px 0;
+}
+
+.pc-chat-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.pc-chat-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dce8f7, #e9e2f5);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+}
+
+.pc-chat-bubble {
+  max-width: 78%;
+  background: white;
+  border-radius: 4px 14px 14px 14px;
+  padding: 11px 13px;
+  font-size: 12px;
+  line-height: 1.7;
+  box-shadow: 0 2px 7px rgba(70,90,120,.04);
+}
+
+.pc-chat-time {
+  font-size: 9px;
+  color: #b0b5c0;
+  margin-top: 4px;
+}
+
+.pc-chat-photo {
+  width: 170px;
+  height: 185px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #dce8f7, #e9e5f3);
+  display: grid;
+  place-items: center;
+  color: #8794af;
+  font-size: 30px;
+  margin-top: 5px;
+}
+
+.pc-chat-photo-caption {
+  color: #9aa1b0;
+  font-size: 10px;
+  margin-top: 6px;
+}
+
+/* POST 页面 */
+.pc-post-card {
+  background: white;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 10px rgba(70,90,120,.035);
+}
+
+.pc-post-head {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.pc-post-head .pc-chat-avatar {
+  width: 35px;
+  height: 35px;
+}
+
+.pc-post-author {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pc-post-date {
+  font-size: 10px;
+  color: #a5abba;
+}
+
+.pc-post-text {
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.pc-post-image-placeholder {
+  height: 190px;
+  border-radius: 11px;
+  margin-top: 11px;
+  background: linear-gradient(140deg, #e0e9f7, #ece7f5, #f2edf5);
+  display: grid;
+  place-items: center;
+  color: #8996b1;
+  font-size: 28px;
+}
+
+.pc-post-footer {
+  display: flex;
+  gap: 16px;
+  color: #a5abba;
+  font-size: 10px;
+  margin-top: 12px;
+}
+
+/* ALBUM 页面 */
+.pc-album-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.pc-album-tile {
+  aspect-ratio: 1;
+  border-radius: 11px;
+  background: linear-gradient(140deg, #dfeaf7, #eae5f4, #f1edf6);
+  display: grid;
+  place-items: center;
+  color: #8794af;
+  font-size: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.pc-album-tile:nth-child(2n) {
+  background: linear-gradient(140deg, #e5e9f4, #e9e2f4);
+}
+
+.pc-album-tile:nth-child(3n) {
+  background: linear-gradient(140deg, #e1eaf4, #f1e8f4);
+}
+
+.pc-album-tile small {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  color: #8893a8;
+  font-size: 9px;
+}
+
+/* 底部导航 */
+.pc-bottom-nav {
+  height: 66px;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  background: rgba(255,255,255,.96);
+  border-top: 1px solid #eceef4;
+  padding: 4px 9px 7px;
+}
+
+.pc-nav-item {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #a3a9b6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 52px;
+  font-family: inherit;
+  transition: .15s;
+}
+
+.pc-nav-item .pc-nav-icon {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.pc-nav-item .pc-nav-label {
+  font-size: 9px;
+  letter-spacing: .3px;
+}
+
+.pc-nav-item.active {
+  color: #8198c9;
+}
+
+.pc-nav-item:hover {
+  color: #8198c9;
+}
+
+/* Plus Chat 桌面图标 */
+.pc-desktop-icon .emoji {
+  background: rgba(255,255,255,.78);
+}
+
 @media (max-width: 800px) {
   .menu-left, .menu-right {
     gap: 9px;
@@ -288,6 +690,15 @@ input[type="file"] {
   .dock-item {
     width: 38px;
     height: 38px;
+  }
+
+  #pluschat {
+    width: 86vw;
+    height: 80vh;
+  }
+
+  .pc-page {
+    padding: 14px;
   }
 }
 </style>
@@ -341,6 +752,12 @@ input[type="file"] {
     <div class="desktop-icon" onclick="openWindow('music')">
       <div class="emoji">🎧</div>
       <span>playlist</span>
+    </div>
+
+    <!-- 新增 Plus Chat 图标 -->
+    <div class="desktop-icon pc-desktop-icon" onclick="openWindow('pluschat')">
+      <div class="emoji">💬</div>
+      <span>Plus Chat</span>
     </div>
   </div>
 
@@ -406,6 +823,216 @@ input[type="file"] {
     </div>
   </div>
 
+  <!-- ==================================================
+       新增 PLUS CHAT 窗口
+  ================================================== -->
+  <div class="window" id="pluschat">
+
+    <!-- 顶部标题 -->
+    <div class="window-header">
+      <span class="traffic red" onclick="closeWindow('pluschat')"></span>
+      <span class="traffic yellow" onclick="minimizeWindow('pluschat')"></span>
+      <span class="traffic green" onclick="toggleFullscreen('pluschat')"></span>
+      <span class="window-title">Plus Chat · 윤영준</span>
+    </div>
+
+    <div class="pc-body">
+
+      <!-- HOME -->
+      <section class="pc-page active" id="pc-home">
+
+        <div class="pc-home-top">
+          <div class="pc-profile">
+            <div class="pc-avatar">♡</div>
+            <div>
+              <div class="pc-profile-name">윤영준</div>
+              <div class="pc-profile-sub">personal archive · since 2026</div>
+            </div>
+          </div>
+          <div style="font-size:18px;color:#a3adc2">⌕</div>
+        </div>
+
+        <!-- 首页照片展示区域 -->
+        <div class="pc-home-cover">
+          <div class="pc-cover-placeholder">
+            <div class="pc-cover-icon">☁</div>
+            <p>YOUR FAVORITE MOMENTS</p>
+          </div>
+        </div>
+
+        <div class="pc-welcome">
+          <div class="pc-small-label">WELCOME TO MY ARCHIVE</div>
+          <h2>A little space for YYJ ♡</h2>
+          <p>Collecting little moments, one day at a time.</p>
+        </div>
+
+        <div class="pc-section-heading">
+          <h3>Explore</h3>
+          <span>take a look around ↗</span>
+        </div>
+
+        <div class="pc-quick-grid">
+          <div class="pc-quick-card" onclick="switchPlusTab('dm')">
+            <div class="pc-quick-icon">💌</div>
+            <strong>DM archive</strong>
+            <small>私信营业记录</small>
+          </div>
+
+          <div class="pc-quick-card" onclick="switchPlusTab('post')">
+            <div class="pc-quick-icon">🫧</div>
+            <strong>Community</strong>
+            <small>社区发帖记录</small>
+          </div>
+
+          <div class="pc-quick-card" onclick="switchPlusTab('album')">
+            <div class="pc-quick-icon">🖼️</div>
+            <strong>Photo album</strong>
+            <small>照片收藏</small>
+          </div>
+
+          <div class="pc-quick-card" onclick="switchPlusTab('dm')">
+            <div class="pc-quick-icon">🗓️</div>
+            <strong>Recent activity</strong>
+            <small>营业时间线</small>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- DM -->
+      <section class="pc-page" id="pc-dm">
+
+        <div class="pc-page-title">
+          <div class="pc-small-label">PLUS CHAT</div>
+          <h2>DM archive ♡</h2>
+          <p>私信营业 · Messages</p>
+        </div>
+
+        <div class="pc-date-label">— December 01, 2026 —</div>
+
+        <div class="pc-chat-row">
+          <div class="pc-chat-avatar">♡</div>
+          <div>
+            <div class="pc-chat-bubble">
+              这里会记录他的 DM 内容。以后可以放文字、照片，也可以按照日期整理每天的营业。
+            </div>
+            <div class="pc-chat-time">Today · 12:00 AM</div>
+          </div>
+        </div>
+
+        <div class="pc-chat-row">
+          <div class="pc-chat-avatar">♡</div>
+          <div>
+            <div class="pc-chat-photo">☁</div>
+            <div class="pc-chat-photo-caption">PHOTO · 点击后可以查看原图（后续添加）</div>
+          </div>
+        </div>
+
+        <div class="pc-date-label">— End of record —</div>
+
+      </section>
+
+      <!-- POST -->
+      <section class="pc-page" id="pc-post">
+
+        <div class="pc-page-title">
+          <div class="pc-small-label">COMMUNITY</div>
+          <h2>Posts ♡</h2>
+          <p>社区营业 · Feed</p>
+        </div>
+
+        <div class="pc-post-card">
+          <div class="pc-post-head">
+            <div class="pc-chat-avatar">♡</div>
+            <div>
+              <div class="pc-post-author">윤영준</div>
+              <div class="pc-post-date">December 01 · 2026</div>
+            </div>
+          </div>
+
+          <div class="pc-post-text">
+这里会放他的社区帖子内容。
+
+可以记录原文、翻译、发布时间，以及对应的照片。
+          </div>
+
+          <div class="pc-post-image-placeholder">☁</div>
+
+          <div class="pc-post-footer">
+            <span>♡ Like</span>
+            <span>◯ Comment</span>
+            <span>↗ Share</span>
+          </div>
+        </div>
+
+        <div class="pc-post-card">
+          <div class="pc-post-head">
+            <div class="pc-chat-avatar">♡</div>
+            <div>
+              <div class="pc-post-author">윤영준</div>
+              <div class="pc-post-date">Another day · Archive</div>
+            </div>
+          </div>
+
+          <div class="pc-post-text">
+新的营业记录可以继续排列在这里，按照时间从新到旧显示。
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ALBUM -->
+      <section class="pc-page" id="pc-album">
+
+        <div class="pc-page-title">
+          <div class="pc-small-label">PHOTO COLLECTION</div>
+          <h2>Album ♡</h2>
+          <p>收藏的照片 · Gallery</p>
+        </div>
+
+        <div class="pc-album-grid">
+          <div class="pc-album-tile">☁<small>PHOTO 01</small></div>
+          <div class="pc-album-tile">♡<small>PHOTO 02</small></div>
+          <div class="pc-album-tile">✧<small>PHOTO 03</small></div>
+          <div class="pc-album-tile">☁<small>PHOTO 04</small></div>
+          <div class="pc-album-tile">♡<small>PHOTO 05</small></div>
+          <div class="pc-album-tile">✧<small>PHOTO 06</small></div>
+        </div>
+
+        <p style="text-align:center;color:#a2a8b5;font-size:11px;margin-top:18px">
+          little moments saved here ♡
+        </p>
+
+      </section>
+
+      <!-- 底部导航 -->
+      <nav class="pc-bottom-nav">
+
+        <button class="pc-nav-item active" onclick="switchPlusTab('home')">
+          <span class="pc-nav-icon">⌂</span>
+          <span class="pc-nav-label">HOME</span>
+        </button>
+
+        <button class="pc-nav-item" onclick="switchPlusTab('dm')">
+          <span class="pc-nav-icon">♡</span>
+          <span class="pc-nav-label">DM</span>
+        </button>
+
+        <button class="pc-nav-item" onclick="switchPlusTab('post')">
+          <span class="pc-nav-icon">▤</span>
+          <span class="pc-nav-label">POST</span>
+        </button>
+
+        <button class="pc-nav-item" onclick="switchPlusTab('album')">
+          <span class="pc-nav-icon">▧</span>
+          <span class="pc-nav-label">ALBUM</span>
+        </button>
+
+      </nav>
+
+    </div>
+  </div>
+
   <!-- Dock -->
   <div class="dock">
     <div class="dock-item" onclick="openWindow('diary')">📓</div>
@@ -461,6 +1088,38 @@ function addPhotos(event) {
     img.src = url;
     grid.appendChild(img);
   });
+}
+
+/* 新增：Plus Chat 底部导航切换 */
+function switchPlusTab(tab) {
+  // 隐藏所有 Plus Chat 页面
+  document.querySelectorAll('.pc-page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  // 显示所选页面
+  const selectedPage = document.getElementById('pc-' + tab);
+  if (selectedPage) {
+    selectedPage.classList.add('active');
+  }
+
+  // 更新底部导航选中状态
+  document.querySelectorAll('.pc-nav-item').forEach(button => {
+    button.classList.remove('active');
+  });
+
+  const navButtons = document.querySelectorAll('.pc-nav-item');
+  const tabs = ['home', 'dm', 'post', 'album'];
+  const index = tabs.indexOf(tab);
+
+  if (index !== -1 && navButtons[index]) {
+    navButtons[index].classList.add('active');
+  }
+
+  // 切换页面后，回到内容顶部
+  if (selectedPage) {
+    selectedPage.scrollTop = 0;
+  }
 }
 
 function updateClock() {
